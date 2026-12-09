@@ -1,0 +1,112 @@
+
+import "server-only";
+
+import { requireAdmin } from "@/lib/admin-auth";
+import { createAdminClient } from "@/lib/supabase-admin";
+
+type InvitationInput = {
+  fullName: string;
+  email: string;
+  phone?: string;
+  role: "staff" | "agent";
+};
+
+export async function inviteMebpUser(input: InvitationInput) {
+  // Verify the requester using the normal authenticated client.
+  const { profile: adminProfile } = await requireAdmin();
+
+  const fullName = input.fullName.trim();
+  const email = input.email.trim().toLowerCase();
+  const phone = input.phone?.trim() || null;
+  const role = input.role;
+
+  if (!fullName || fullName.length < 2) {
+    throw new Error("Enter a valid full name.");
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error("Enter a valid email address.");
+  }
+
+  if (role !== "staff" && role !== "agent") {
+    throw new Error("Only staff and agent invitations are allowed.");
+  }
+
+  if (email === adminProfile.email.toLowerCase()) {
+    throw new Error("You cannot invite the administrator as a staff member or agent.");
+  }
+
+  const adminClient = createAdminClient();
+
+  // Check for an existing MEBP profile.
+  const { data: existingProfile, error: lookupError } =
+    await adminClient
+      .from("profiles")
+      .select("id")
+      .eq("email", email)
+      .maybeSingle();
+
+  if (lookupError) {
+    throw new Error("Unable to verify whether this email is already registered.");
+  }
+
+  if (existingProfile) {
+    throw new Error("An MEBP profile already exists for this email address.");
+  }
+
+  // Send the invitation through Supabase Auth.
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+  const { data: invitation, error: invitationError } =
+    await adminClient.auth.admin.inviteUserByEmail(email, {
+      redirectTo: `${siteUrl}/auth/callback`,
+      data: {
+        full_name: fullName,
+      },
+    });
+
+  if (invitationError || !invitation.user) {
+    throw new Error(
+      invitationError?.message || "Unable to send the invitation."
+    );
+  }
+
+  const invitedUserId = invitation.user.id;
+
+  // Create the pending MEBP profile.
+  const { error: profileInsertError } = await adminClient
+    .from("profiles")
+    .insert({
+      id: invitedUserId,
+      email,
+      full_name: fullName,
+      phone,
+      role,
+      is_active: false,
+      invitation_status: "pending",
+    });
+
+  if (profileInsertError) {
+    // Remove the newly created Auth account if profile creation fails.
+    const { error: cleanupError } =
+      await adminClient.auth.admin.deleteUser(invitedUserId);
+
+    if (cleanupError) {
+      throw new Error(
+        "Profile creation failed and the temporary Auth account could not be removed. Contact the administrator before retrying."
+      );
+    }
+
+    throw new Error(
+      "The invitation was created, but the MEBP profile could not be saved. Please try again."
+    );
+  }
+
+  return {
+    success: true,
+    email,
+    role,
+    message: `Invitation sent successfully to ${email}.`,
+  };
+}
