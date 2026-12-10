@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import {
@@ -94,7 +95,7 @@ export default function ContactPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(contactPageSchema),
+          __html: jsonLd(contactPageSchema),
         }}
       />
 
@@ -102,7 +103,7 @@ export default function ContactPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationSchema),
+          __html: jsonLd(organizationSchema),
         }}
       />
 

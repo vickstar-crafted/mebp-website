@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import BooksCatalog from "@/components/BooksCatalog";
 import Navbar from "@/components/Navbar";
@@ -245,7 +246,7 @@ export default async function BooksPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData),
+            __html: jsonLd(structuredData),
           }}
         />
 

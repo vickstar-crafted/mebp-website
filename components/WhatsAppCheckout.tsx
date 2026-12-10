@@ -91,11 +91,6 @@ export default function WhatsAppCheckout() {
 
       setOrderReference(reference);
 
-      console.log(
-        "Order created:",
-        order
-      );
-
       /*
         CREATE DATE AND TIME
       */

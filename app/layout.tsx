@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import { CustomerProvider } from "@/context/CustomerContext";
 import { CartProvider } from "@/context/CartContext";
 import SiteFooter from "@/components/SiteFooter";
@@ -134,7 +135,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
+            __html: jsonLd(organizationSchema),
           }}
         />
 
@@ -142,7 +143,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteSchema),
+            __html: jsonLd(websiteSchema),
           }}
         />
 

@@ -33,7 +33,7 @@ export async function requireRole(expectedRole: PortalRole) {
     error: profileError,
   } = await supabase
     .from("profiles")
-    .select("id, email, full_name, role, is_active")
+    .select("id, email, full_name, role, is_active, invitation_status")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -42,7 +42,11 @@ export async function requireRole(expectedRole: PortalRole) {
   }
 
   // Accounts without an active MEBP profile cannot access any portal.
-  if (!profile || profile.is_active !== true) {
+  if (
+    !profile ||
+    profile.is_active !== true ||
+    profile.invitation_status !== "accepted"
+  ) {
     await supabase.auth.signOut();
     redirect(`${LOGIN_PATH}?error=account_inactive`);
   }

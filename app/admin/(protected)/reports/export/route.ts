@@ -1,9 +1,12 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import type { NextRequest } from "next/server";
 import { csvResponse, toCsv } from "@/lib/csv";
 import { getReportData, parseReportFilters } from "@/lib/services/reports";
 import { getAdminBooks } from "@/lib/services/admin-books";
 
 export async function GET(request: NextRequest) {
+  // Route handlers do not run through the admin layout, so check here too.
+  await requireAdmin();
   const params = Object.fromEntries(request.nextUrl.searchParams.entries());
   const kind = params.kind;
   const filters = parseReportFilters(params);

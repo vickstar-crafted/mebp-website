@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import AddToCart from "@/components/AddToCart";
 import BookCover from "@/components/BookCover";
 import BookTile from "@/components/BookTile";
@@ -203,7 +204,7 @@ export default async function BookDetailsPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(bookStructuredData),
+          __html: jsonLd(bookStructuredData),
         }}
       />
 
@@ -211,7 +212,7 @@ export default async function BookDetailsPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbStructuredData),
+          __html: jsonLd(breadcrumbStructuredData),
         }}
       />
 
