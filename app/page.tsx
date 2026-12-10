@@ -4,6 +4,8 @@ import {
   BookOpen,
   ArrowRight,
   GraduationCap,
+  MessageCircle,
+  ShoppingCart,
 } from "lucide-react";
 
 import Navbar from "@/components/Navbar";
@@ -211,6 +213,76 @@ export default async function Home() {
             </div>
           </section>
         )}
+
+        {/* HOW ORDERING WORKS */}
+        <section className="mx-auto max-w-7xl px-6 pt-16 md:px-10">
+          <div className="rounded-3xl border border-green-100 bg-green-50 px-6 py-10 sm:px-10">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-sm font-semibold uppercase tracking-wider text-green-700">
+                How to Order
+              </p>
+
+              <h2 className="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl">
+                Ordering takes three simple steps
+              </h2>
+            </div>
+
+            <ol className="mt-8 grid gap-6 md:grid-cols-3">
+              {[
+                {
+                  icon: BookOpen,
+                  title: "Choose your books",
+                  text: "Browse by category or search by title, then open any book to see its details.",
+                },
+                {
+                  icon: ShoppingCart,
+                  title: "Add them to your cart",
+                  text: "Set the number of copies you need, then enter your name, phone number and delivery address.",
+                },
+                {
+                  icon: MessageCircle,
+                  title: "Send your order on WhatsApp",
+                  text: "Our team receives your order, confirms availability and price, and arranges delivery with you.",
+                },
+              ].map((step, index) => (
+                <li
+                  key={step.title}
+                  className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-green-700 text-sm font-bold text-white">
+                      {index + 1}
+                    </span>
+
+                    <step.icon
+                      size={22}
+                      className="text-green-700"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <h3 className="mt-4 text-lg font-bold text-gray-900">
+                    {step.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-6 text-gray-600">
+                    {step.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-8 text-center">
+              <Link
+                href="/books"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-700 px-6 py-3.5 font-semibold text-white transition hover:bg-green-800"
+              >
+                Start Ordering
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+          </div>
+        </section>
 
         {/* ABOUT / INTRODUCTION */}
         <section className="mx-auto max-w-7xl px-6 py-20 md:px-10">
