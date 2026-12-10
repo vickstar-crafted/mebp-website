@@ -28,7 +28,7 @@ export default async function AgentDashboard() {
         </Link>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard label="My Orders" value={overview.total} />
         <StatCard label="Pending Orders" value={overview.pending} />
         <StatCard

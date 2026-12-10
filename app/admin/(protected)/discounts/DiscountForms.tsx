@@ -36,7 +36,7 @@ export function PersonDiscountForm({
 }: { profileId: string; current: number | null; note: string }) {
   const [state, action, pending] = useActionState(savePersonDiscount, initial);
   return (
-    <form action={action} className="grid gap-2 sm:grid-cols-[7rem_1fr_auto] sm:items-end">
+    <form action={action} className="grid grid-cols-1 gap-2 sm:grid-cols-[7rem_1fr_auto] sm:items-end">
       <input type="hidden" name="profileId" value={profileId} />
       <label className="block">
         <span className="mb-1 block text-xs font-medium text-gray-600">Special %</span>

@@ -39,7 +39,7 @@ export default async function AdminSchoolsPage() {
         description="Manage officially registered MEBP schools and their information."
       />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-gray-200 bg-white p-5">
           <p className="text-sm text-gray-500">Total Schools</p>
           <p className="mt-2 text-2xl font-semibold">

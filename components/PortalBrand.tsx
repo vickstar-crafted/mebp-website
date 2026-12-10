@@ -37,9 +37,9 @@ export default function PortalBrand({
         />
       </Link>
 
-      <h1 className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-green-700">
+      <p className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-green-700">
         {label}
-      </h1>
+      </p>
     </div>
   );
 }

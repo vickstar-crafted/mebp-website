@@ -60,7 +60,7 @@ export default function BookForm({ categories, book }: Props) {
         <textarea name="description" rows={4} defaultValue={book?.description ?? ""} className={field} />
       </label>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1 block text-sm font-medium text-gray-700">Display order (optional)</span>
           <input name="displayOrder" inputMode="numeric" pattern="[0-9]*"

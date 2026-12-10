@@ -214,7 +214,7 @@ function RegistrationRequestCard({
               </div>
             )}
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <Detail label="School name" value={request.name} />
             <Detail label="School code" value={request.school_code} />
             <Detail label="Contact person" value={request.contact_person} />
@@ -468,7 +468,7 @@ export default function SchoolRegistrationRequestManager({
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {filters.map((item) => (
           <button
             key={item.value}

@@ -130,7 +130,7 @@ export default function ContactPage() {
         {/* Contact Information */}
         <section className="bg-white">
           <div className="mx-auto max-w-7xl px-6 py-20">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 
               {/* Address */}
               <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition-shadow hover:shadow-md">

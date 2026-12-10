@@ -41,7 +41,7 @@ export default async function StaffDashboard() {
         </Link>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard label="My Orders" value={overview.total} />
         <StatCard label="Pending Orders" value={overview.pending} />
         <StatCard
@@ -52,7 +52,7 @@ export default async function StaffDashboard() {
 
       <RecentOrders orders={overview.recent} basePath="/staff" />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Assigned Schools" value={data.schools.length} />
         <StatCard
           label="Requests Pending"

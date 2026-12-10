@@ -137,7 +137,7 @@ export default function BookCatalogue({ books }: Props) {
             </Link>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             <input
               type="search"
               value={search}

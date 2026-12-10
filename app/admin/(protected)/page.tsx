@@ -93,7 +93,7 @@ export default async function AdminDashboard() {
       </Card>
 
       {/* Key figures */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Orders today"
           value={data.ordersToday}
@@ -130,7 +130,7 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Trend and status */}
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-semibold text-gray-900">Orders, last 14 days</h2>
@@ -158,14 +158,14 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Team and schools */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard label="Active schools" value={data.activeSchools} />
         <StatCard label="Active staff" value={data.activeStaff} />
         <StatCard label="Active agents" value={data.activeAgents} />
       </div>
 
       {/* Recent orders */}
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Card>
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-semibold text-gray-900">Latest website orders</h2>

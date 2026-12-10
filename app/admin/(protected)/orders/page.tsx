@@ -17,8 +17,8 @@ export default async function OrdersPage() {
   return (
     <>
       <PageHeader
-        title="Orders"
-        description="Manage customer enquiries."
+        title="Website Orders"
+        description="Orders customers send from the public website. Orders recorded by staff and agents are under Staff & Agent Orders."
       />
 
       <Table>

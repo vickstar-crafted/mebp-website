@@ -108,7 +108,7 @@ export default function PaymentsPanel({ receiptId, status, balance, paid, paymen
           <form action={payAction} className="mt-5 space-y-4 border-t border-gray-100 pt-5">
             <h3 className="text-sm font-semibold">Record a payment (cash, POS or transfer)</h3>
             <input type="hidden" name="receiptId" value={receiptId} />
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-1 block text-sm font-medium text-gray-700">Amount received (₦)</span>
                 <input name="amount" required inputMode="decimal" defaultValue={balance.toFixed(2)} className={field} />
@@ -175,7 +175,7 @@ export default function PaymentsPanel({ receiptId, status, balance, paid, paymen
           {balance > 0 && (
             <form action={linkAction} className="mt-5 space-y-4">
               <input type="hidden" name="receiptId" value={receiptId} />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-1 block text-sm font-medium text-gray-700">Customer email</span>
                   <input type="email" name="email" required className={field} />

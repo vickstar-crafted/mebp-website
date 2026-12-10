@@ -127,7 +127,7 @@ export default async function AdminAnalyticsPage({
       </Card>
 
       {/* Key figures */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Orders"
           value={data.totals.orders.toLocaleString()}
@@ -250,7 +250,7 @@ export default async function AdminAnalyticsPage({
       </Card>
 
       {/* Breakdowns */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <h2 className="mb-4 font-semibold text-gray-900">Where orders stand</h2>
           <StatusBreakdown
@@ -284,7 +284,7 @@ export default async function AdminAnalyticsPage({
         </Card>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <h2 className="mb-4 font-semibold text-gray-900">Most ordered books</h2>
           <BarList
@@ -315,7 +315,7 @@ export default async function AdminAnalyticsPage({
         </Card>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <h2 className="mb-4 font-semibold text-gray-900">Copies by category</h2>
           <BarList

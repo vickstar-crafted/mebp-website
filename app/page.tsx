@@ -288,7 +288,7 @@ export default async function Home() {
         {/* ABOUT / INTRODUCTION */}
         <section className="mx-auto max-w-7xl px-6 py-20 md:px-10">
 
-          <div className="grid gap-12 md:grid-cols-2 md:items-center">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:items-center">
 
             <div>
 

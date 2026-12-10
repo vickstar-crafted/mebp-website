@@ -129,7 +129,7 @@ export default function CartPage() {
 
             </div>
           ) : (
-            <div className="grid gap-10 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
 
               {/* Cart Items */}
               <div className="space-y-4 lg:col-span-2">

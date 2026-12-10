@@ -14,7 +14,7 @@ export default async function DiscountsPage() {
 
       <section className="space-y-3">
         <h2 className="font-semibold">Default discount by role</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <RoleDiscountForm role="staff" label="Staff" percent={rules.staff} />
           <RoleDiscountForm role="agent" label="Agent" percent={rules.agent} />
         </div>

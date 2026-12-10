@@ -136,7 +136,7 @@ export default function SchoolEditForm({
                 </p>
               </div>
 
-              <div className="grid gap-5 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div className="md:col-span-2">
                   <label
                     htmlFor={`edit-school-name-${school.id}`}
