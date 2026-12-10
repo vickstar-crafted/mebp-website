@@ -78,12 +78,6 @@ const GROUPS: { title: string | null; items: Item[] }[] = [
         icon: "M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6",
       },
       {
-        label: "Agents' Schools",
-        hint: "Which schools an agent covers",
-        href: "/admin/agent-schools",
-        icon: "M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1",
-      },
-      {
         label: "Staff & Agents",
         hint: "Invite and manage your team",
         href: "/admin/users",
