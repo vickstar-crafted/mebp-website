@@ -1,15 +1,25 @@
 /** A short, plain explanation of the four order statuses. */
-export default function StatusGuide() {
+export default function StatusGuide({
+  variant = "admin",
+}: {
+  variant?: "admin" | "team";
+}) {
+  const team = variant === "team";
+
   const items = [
     {
       name: "Pending",
       style: "bg-yellow-100 text-yellow-800",
-      text: "A new order. Nobody has started on it yet.",
+      text: team
+        ? "The office has received your order but has not started on it yet."
+        : "A new order. Nobody has started on it yet.",
     },
     {
       name: "Processing",
       style: "bg-blue-100 text-blue-800",
-      text: "You are working on it, or part of it has been supplied.",
+      text: team
+        ? "The office is working on it, or part of it has been supplied."
+        : "You are working on it, or part of it has been supplied.",
     },
     {
       name: "Completed",
@@ -19,7 +29,9 @@ export default function StatusGuide() {
     {
       name: "Cancelled",
       style: "bg-red-100 text-red-800",
-      text: "The order will not go ahead.",
+      text: team
+        ? "The order will not go ahead. Ask the office if you are not sure why."
+        : "The order will not go ahead.",
     },
   ];
 

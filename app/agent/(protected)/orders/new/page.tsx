@@ -14,7 +14,7 @@ export default async function AgentNewOrderPage() {
         >
           ← Back to My Orders
         </Link>
-        <h2 className="mt-3 text-2xl font-bold text-gray-900">New Order</h2>
+        <h1 className="mt-3 text-2xl font-bold text-gray-900">New Order</h1>
         <p className="mt-1 text-sm text-gray-600">
           Choose the books and quantities. The Admin team takes it from there.
         </p>

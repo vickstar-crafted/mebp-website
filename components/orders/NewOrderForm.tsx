@@ -99,7 +99,7 @@ export default function NewOrderForm({
     <form action={formAction} className="space-y-6">
       <section className="space-y-5 rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
         <h2 className="text-lg font-semibold text-gray-900">
-          Who is this order for?
+          Step 1: Who is this order for?
         </h2>
 
         <div>
@@ -159,7 +159,7 @@ export default function NewOrderForm({
               id="location"
               name="location"
               maxLength={200}
-              placeholder="Start typing an address or town"
+              placeholder="Town or address"
               className="rounded-lg"
             />
           </div>
@@ -183,7 +183,9 @@ export default function NewOrderForm({
       </section>
 
       <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
-        <h2 className="text-lg font-semibold text-gray-900">Books</h2>
+        <h2 className="text-lg font-semibold text-gray-900">
+          Step 2: Choose the books
+        </h2>
 
         <div>
           <label
@@ -246,12 +248,12 @@ export default function NewOrderForm({
 
       <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
         <h2 className="text-lg font-semibold text-gray-900">
-          Books on this order
+          Step 3: Check your list, then send it
         </h2>
 
         {selected.length === 0 ? (
           <p className="text-sm text-gray-500">
-            No books added yet. Use the search above to add books.
+            No books added yet. Search above and tap Add next to a book.
           </p>
         ) : (
           <ul className="divide-y divide-gray-100">
@@ -332,7 +334,7 @@ export default function NewOrderForm({
         disabled={pending || selected.length === 0}
         className="min-h-12 w-full rounded-lg bg-green-700 px-6 py-3 text-base font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
       >
-        {pending ? "Saving order..." : "Submit Order"}
+        {pending ? "Sending order..." : "Send Order to the Office"}
       </button>
     </form>
   );

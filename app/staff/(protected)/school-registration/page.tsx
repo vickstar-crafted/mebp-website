@@ -12,9 +12,9 @@ export default async function StaffSchoolRegistrationPage() {
   return (
     <section>
       <div className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900">
+        <h1 className="text-2xl font-bold text-gray-900">
           School Registration
-        </h2>
+        </h1>
 
         <p className="mt-2 max-w-3xl text-sm text-gray-600">
           Submit new schools for registration and track the progress

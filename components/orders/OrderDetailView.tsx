@@ -32,9 +32,9 @@ export default function OrderDetailView({
       <Card>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="break-all text-xl font-bold text-gray-900 sm:text-2xl">
+            <h1 className="break-all text-xl font-bold text-gray-900 sm:text-2xl">
               {order.order_reference}
-            </h2>
+            </h1>
             <p className="mt-1 text-sm text-gray-500">
               {order.total_books}{" "}
               {order.total_books === 1 ? "book" : "books"} ·{" "}

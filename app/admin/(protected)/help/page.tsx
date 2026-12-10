@@ -1,14 +1,8 @@
-import Link from "next/link";
+import GuideList, { type Guide } from "@/components/ui/GuideList";
 import PageHeader from "@/components/ui/PageHeader";
 import StatusGuide from "@/components/ui/StatusGuide";
 
 export const metadata = { title: "How do I...?" };
-
-type Guide = {
-  question: string;
-  steps: string[];
-  link?: { href: string; label: string };
-};
 
 const GUIDES: Guide[] = [
   {
@@ -147,33 +141,7 @@ export default function AdminHelpPage() {
 
       <StatusGuide />
 
-      <div className="space-y-3">
-        {GUIDES.map((guide) => (
-          <details
-            key={guide.question}
-            className="group rounded-xl border border-gray-200 bg-white px-4 py-3 open:shadow-sm"
-          >
-            <summary className="cursor-pointer text-lg font-semibold text-gray-900">
-              {guide.question}
-            </summary>
-
-            <ol className="mt-3 list-decimal space-y-2 pl-6 text-base text-gray-700">
-              {guide.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-
-            {guide.link && (
-              <Link
-                href={guide.link.href}
-                className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-green-600 px-4 text-base font-semibold text-white hover:bg-green-700"
-              >
-                {guide.link.label} →
-              </Link>
-            )}
-          </details>
-        ))}
-      </div>
+      <GuideList guides={GUIDES} />
 
       <p className="mt-8 text-sm text-gray-600">
         Still stuck? Contact the person who set up this website for you.

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { requireAgent } from "@/lib/portal-auth";
 import { getMyOrderOverview } from "@/lib/services/sales-orders";
 import StatCard from "@/components/ui/StatCard";
+import ActionTile from "@/components/ui/ActionTile";
 import RecentOrders from "@/components/orders/RecentOrders";
 
 export default async function AgentDashboard() {
@@ -10,31 +10,47 @@ export default async function AgentDashboard() {
 
   return (
     <section className="space-y-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold">
-            Welcome, {profile.full_name || "Agent"}
-          </h2>
-          <p className="mt-2 text-gray-600">
-            This is your MEBP agent workspace.
-          </p>
-        </div>
-
-        <Link
-          href="/agent/orders/new"
-          className="inline-flex min-h-11 items-center rounded-lg bg-green-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-green-800"
-        >
-          + New Order
-        </Link>
+      <div>
+        <h1 className="text-2xl font-bold sm:text-3xl">
+          Welcome, {profile.full_name || "Agent"}
+        </h1>
+        <p className="mt-2 text-base text-gray-600">
+          What would you like to do?
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard label="My Orders" value={overview.total} />
-        <StatCard label="Pending Orders" value={overview.pending} />
-        <StatCard
-          label="Copies Ordered"
-          value={overview.copies.toLocaleString()}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <ActionTile
+          href="/agent/orders/new"
+          title="Place a new order"
+          hint="Choose the books and send them to the office"
+          primary
         />
+        <ActionTile
+          href="/agent/orders"
+          title="Look at my orders"
+          hint="See what you have sent and how it is going"
+        />
+        <ActionTile
+          href="/agent/help"
+          title="Need help?"
+          hint="Step-by-step guides"
+        />
+      </div>
+
+      <div>
+        <h2 className="mb-3 text-xl font-bold">My orders at a glance</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <StatCard label="Orders sent" value={overview.total} />
+          <StatCard
+            label="Waiting for the office"
+            value={overview.pending}
+          />
+          <StatCard
+            label="Copies ordered"
+            value={overview.copies.toLocaleString()}
+          />
+        </div>
       </div>
 
       <RecentOrders orders={overview.recent} basePath="/agent" />

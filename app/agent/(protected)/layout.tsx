@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { requireAgent } from "@/lib/portal-auth";
 import LogoutButton from "@/components/LogoutButton";
 import PortalBrand from "@/components/PortalBrand";
+import PortalShell, {
+  type PortalNavItem,
+} from "@/components/portal/PortalShell";
 import ThemeToggle from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
@@ -13,11 +15,21 @@ export const metadata: Metadata = {
   },
 };
 
-const navigation = [
-  { label: "Dashboard", href: "/agent" },
-  { label: "My Orders", href: "/agent/orders" },
-  { label: "New Order", href: "/agent/orders/new" },
-
+const navigation: PortalNavItem[] = [
+  { label: "Home", href: "/agent", icon: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" },
+  {
+    label: "My Orders",
+    href: "/agent/orders",
+    icon: "M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5",
+    exclude: "/agent/orders/new",
+  },
+  {
+    label: "New Order",
+    href: "/agent/orders/new",
+    icon: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 8v8M8 12h8",
+    primary: true,
+  },
+  { label: "Help", href: "/agent/help", icon: "M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2M12 17h.01" },
 ];
 
 export default async function AgentLayout({
@@ -28,43 +40,20 @@ export default async function AgentLayout({
   const { user, profile } = await requireAgent();
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 md:px-10 md:py-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <PortalBrand href="/agent" label="Agent Portal" />
-              <p className="mt-1 truncate text-sm text-gray-600">
-                {profile.full_name || user.email}
-              </p>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2">
-              <ThemeToggle />
-              <LogoutButton />
-            </div>
-          </div>
-
-          <nav
-            aria-label="Agent navigation"
-            className="-mx-1 mt-4 flex flex-wrap gap-x-1 gap-y-1 text-sm font-medium"
-          >
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-lg px-3 py-2 text-gray-700 transition hover:bg-green-50 hover:text-green-700"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:px-10 md:py-10">
-        {children}
-      </main>
-    </div>
+    <PortalShell
+      homeHref="/agent"
+      navLabel="Agent navigation"
+      name={profile.full_name || user.email || ""}
+      nav={navigation}
+      brand={<PortalBrand href="/agent" label="Agent Portal" />}
+      actions={
+        <>
+          <ThemeToggle />
+          <LogoutButton />
+        </>
+      }
+    >
+      {children}
+    </PortalShell>
   );
 }
