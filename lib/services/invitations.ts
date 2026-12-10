@@ -13,7 +13,7 @@ type InvitationInput = {
 
 export async function inviteMebpUser(input: InvitationInput) {
   // Verify the requester using the normal authenticated client.
-  const { profile: adminProfile } = await requireAdmin();
+  const { profile: adminProfile, user: adminUser } = await requireAdmin();
 
   const fullName = input.fullName.trim();
   const email = input.email.trim().toLowerCase();
@@ -101,6 +101,21 @@ export async function inviteMebpUser(input: InvitationInput) {
     throw new Error(
       "The invitation was created, but the MEBP profile could not be saved. Please try again."
     );
+  }
+
+  // Record who sent the invitation. This runs with the service role, which has
+  // no signed-in user of its own, so the administrator is named explicitly.
+  const { error: auditError } = await adminClient.rpc("write_audit_log", {
+    p_action: "invite_sent",
+    p_entity_type: "profiles",
+    p_entity_id: invitedUserId,
+    p_summary: `Invitation sent to ${fullName} (${email}) as ${role}`,
+    p_details: { email, role },
+    p_actor: adminUser.id,
+  });
+
+  if (auditError) {
+    console.error("Unable to write invitation audit entry:", auditError.message);
   }
 
   return {

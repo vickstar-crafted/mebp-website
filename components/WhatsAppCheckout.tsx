@@ -274,8 +274,9 @@ ${customer.name.trim()}
         className={`
           w-full
           rounded-xl
-          py-3
-          font-medium
+          py-3.5
+          text-base
+          font-semibold
           text-white
           transition-all
           duration-200

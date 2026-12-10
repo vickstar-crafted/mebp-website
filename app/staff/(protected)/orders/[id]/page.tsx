@@ -1,0 +1,44 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getMyOrderById } from "@/lib/services/sales-orders";
+import OrderDetailView from "@/components/orders/OrderDetailView";
+
+type PageProps = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ created?: string }>;
+};
+
+export default async function StaffOrderPage({
+  params,
+  searchParams,
+}: PageProps) {
+  const [{ id }, { created }] = await Promise.all([params, searchParams]);
+
+  const order = await getMyOrderById("staff", id);
+
+  if (!order) {
+    notFound();
+  }
+
+  return (
+    <section className="space-y-6">
+      <Link
+        href="/staff/orders"
+        className="inline-block text-sm font-medium text-green-700 hover:underline"
+      >
+        ← Back to My Orders
+      </Link>
+
+      {created === "1" && (
+        <p
+          role="status"
+          className="rounded-lg bg-green-50 px-4 py-3 text-sm font-medium text-green-700"
+        >
+          Your order has been saved and sent to the Admin team.
+        </p>
+      )}
+
+      <OrderDetailView order={order} />
+    </section>
+  );
+}

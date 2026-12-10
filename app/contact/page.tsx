@@ -160,12 +160,12 @@ export default function ContactPage() {
                   Call Us
                 </h2>
 
-                <div className="mt-4 space-y-3">
+                <div className="mt-3 space-y-1">
                   {phoneNumbers.map((phone) => (
                     <a
                       key={phone}
                       href={`tel:${phone}`}
-                      className="block text-gray-600 transition-colors hover:text-green-700"
+                      className="block py-2 text-lg font-medium text-gray-700 transition-colors hover:text-green-700"
                     >
                       {phone}
                     </a>
@@ -189,7 +189,7 @@ export default function ContactPage() {
 
                 <a
                   href="mailto:mebpubltd@gmail.com"
-                  className="mt-4 block font-medium text-green-700 hover:text-green-800"
+                  className="mt-2 block break-all py-2 font-medium text-green-700 hover:text-green-800"
                 >
                   mebpubltd@gmail.com
                 </a>

@@ -87,6 +87,8 @@ export const metadata: Metadata = {
   },
 };
 
+const themeScript = `(function(){try{if(localStorage.getItem("mebp-theme")==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -121,7 +123,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Applies the saved light/dark choice before the page paints. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {/* Organization structured data */}
         <script

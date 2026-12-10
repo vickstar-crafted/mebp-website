@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import MiniCart from "@/components/MiniCart";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -24,13 +25,13 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white shadow-sm">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6">
         {/* Logo */}
 
         <Link
           href="/"
           onClick={closeMenu}
-          className="flex shrink-0 items-center"
+          className="flex min-w-0 shrink items-center"
           aria-label="MEBP Home"
         >
           <Image
@@ -39,7 +40,7 @@ export default function Navbar() {
             width={300}
             height={80}
             priority
-            className="h-14 w-auto object-contain"
+            className="h-10 w-auto max-w-full object-contain sm:h-14"
           />
         </Link>
 
@@ -64,6 +65,8 @@ export default function Navbar() {
             );
           })}
 
+          <ThemeToggle className="ml-2" />
+
           <div className="ml-2">
             <MiniCart />
           </div>
@@ -71,7 +74,9 @@ export default function Navbar() {
 
         {/* Mobile Navigation Controls */}
 
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex shrink-0 items-center gap-2 md:hidden">
+          <ThemeToggle />
+
           <MiniCart />
 
           <button

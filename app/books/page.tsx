@@ -150,6 +150,19 @@ export default async function BooksPage({
 
   const bookList = books ?? [];
 
+  const { data: categoryRows } = await supabase
+    .from("books")
+    .select("category_name")
+    .order("display_order");
+
+  const categoryNames = Array.from(
+    new Set(
+      (categoryRows ?? [])
+        .map((row) => row.category_name as string | null)
+        .filter((name): name is string => Boolean(name))
+    )
+  );
+
   /* ================================
      STRUCTURED DATA
   ================================= */
@@ -260,7 +273,11 @@ export default async function BooksPage({
           </div>
 
           {/* BOOK CATALOG */}
-          <BooksCatalog books={bookList} />
+          <BooksCatalog
+            books={bookList}
+            categoryNames={categoryNames}
+            activeCategory={cleanCategory || "All"}
+          />
 
         </div>
 

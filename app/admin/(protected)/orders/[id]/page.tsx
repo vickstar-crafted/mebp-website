@@ -2,17 +2,21 @@
 import { getOrderById } from "@/lib/services/admin";
 import { notFound } from "next/navigation";
 import OrderStatusEditor from "./OrderStatusEditor";
+import OrderReceipts from "@/components/receipts/OrderReceipts";
 
 type PageProps = {
   params: Promise<{
     id: string;
   }>;
+  searchParams: Promise<{ receiptError?: string }>;
 };
 
 export default async function OrderPage({
   params,
+  searchParams,
 }: PageProps) {
   const { id } = await params;
+  const { receiptError } = await searchParams;
 
   const orderId = Number(id);
 
@@ -103,6 +107,12 @@ export default async function OrderPage({
       <OrderStatusEditor
         orderId={order.id}
         currentStatus={order.status}
+      />
+
+      <OrderReceipts
+        source="website"
+        orderId={String(order.id)}
+        error={receiptError}
       />
 
       {/* Books Ordered */}

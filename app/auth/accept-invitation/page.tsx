@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase-browser";
 
@@ -126,7 +127,16 @@ export default function AcceptInvitationPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
-        <h1 className="text-center text-2xl font-bold text-green-700">
+        <Image
+          src="/mebp-logo wide.jpeg"
+          alt="Model Educational Book Publishers Limited"
+          width={300}
+          height={66}
+          priority
+          className="mx-auto h-auto w-full max-w-[15rem] object-contain"
+        />
+
+        <h1 className="mt-6 text-center text-2xl font-bold text-green-700">
           Set Up Your MEBP Account
         </h1>
 

@@ -3,7 +3,10 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase-browser";
+import ThemeToggle from "@/components/ThemeToggle";
 
 type PortalRole = "admin" | "staff" | "agent";
 
@@ -108,18 +111,24 @@ export default function PortalLoginForm({
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-10 sm:px-6">
+    <main className="relative flex min-h-screen items-center justify-center bg-gray-50 px-4 py-10 sm:px-6">
+      <ThemeToggle className="absolute right-4 top-4" />
       <div className="w-full max-w-md overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
         <div className="border-b border-gray-100 px-6 py-8 text-center sm:px-8">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-green-50 text-2xl font-bold text-green-700">
-            M
-          </div>
+          <Image
+            src="/mebp-logo wide.jpeg"
+            alt="Model Educational Book Publishers Limited"
+            width={300}
+            height={66}
+            priority
+            className="mx-auto h-auto w-full max-w-[15rem] object-contain"
+          />
 
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-gray-900">
+          <h1 className="sr-only">
             Model Educational Book Publishers
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-4 text-sm text-gray-500">
             {config.description}
           </p>
         </div>
@@ -201,6 +210,15 @@ export default function PortalLoginForm({
               {loading ? "Signing in..." : "Sign in"}
             </button>
           </form>
+
+          <p className="mt-4 text-center text-sm">
+            <Link
+              href="/auth/forgot-password"
+              className="font-medium text-green-700 hover:underline"
+            >
+              Forgot your password?
+            </Link>
+          </p>
 
           <p className="mt-6 text-center text-xs leading-5 text-gray-500">
             Access is restricted to authorised MEBP personnel.

@@ -1,5 +1,6 @@
 import AddToCart from "@/components/AddToCart";
-import Image from "next/image";
+import BookCover from "@/components/BookCover";
+import BookTile from "@/components/BookTile";
 import { Tag, CircleCheckBig, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -121,6 +122,14 @@ export default async function BookDetailsPage({
 
   const bookUrl = `${baseUrl}/books/${book.slug}`;
   const imageUrl = getBookImageUrl(book.slug);
+
+  const { data: relatedBooks } = await supabase
+    .from("books")
+    .select("id, slug, title, category_name, in_stock")
+    .eq("category_name", book.category_name)
+    .neq("slug", book.slug)
+    .order("display_order", { ascending: true })
+    .limit(4);
 
   const description =
     book.description ||
@@ -246,22 +255,16 @@ export default async function BookDetailsPage({
         <div className="mx-auto grid max-w-5xl gap-10 px-6 py-10 md:grid-cols-2">
 
           {/* Book Cover */}
-          <div>
-            <Image
-              src={imageUrl}
-              alt={`${book.title} - Model Educational Book Publishers`}
-              width={400}
-              height={560}
-              priority
-              className="
-                rounded-xl
-                border
-                shadow-lg
-                transition-shadow
-                duration-300
-                hover:shadow-xl
-              "
-            />
+          <div className="self-start md:sticky md:top-24">
+            <div className="rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">
+              <BookCover
+                slug={book.slug}
+                title={book.title}
+                sizes="(min-width: 768px) 40vw, 100vw"
+                zoomOnHover={false}
+                className="rounded-xl"
+              />
+            </div>
           </div>
 
           {/* Book Information */}
@@ -302,7 +305,7 @@ export default async function BookDetailsPage({
 
             {/* Book Details */}
             <div className="mb-8 rounded-xl border bg-white p-5 shadow-sm">
-              <div className="grid grid-cols-1 gap-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
                 {/* Publisher */}
                 <div>
@@ -345,17 +348,6 @@ export default async function BookDetailsPage({
                   </div>
                 </div>
 
-                {/* Category */}
-                <div>
-                  <p className="mb-1 text-xs uppercase tracking-wide text-gray-500">
-                    Category
-                  </p>
-
-                  <p className="font-semibold text-gray-900">
-                    {book.category_name}
-                  </p>
-                </div>
-
               </div>
             </div>
 
@@ -387,6 +379,32 @@ export default async function BookDetailsPage({
 
           </div>
         </div>
+
+        {/* More in this category */}
+        {relatedBooks && relatedBooks.length > 0 && (
+          <section className="mx-auto max-w-5xl px-6 pb-16">
+            <div className="mb-5 flex items-end justify-between gap-4">
+              <h2 className="text-xl font-bold text-gray-900">
+                More in {book.category_name}
+              </h2>
+
+              <Link
+                href={`/books?category=${encodeURIComponent(
+                  book.category_name
+                )}`}
+                className="shrink-0 text-sm font-semibold text-green-700 transition hover:text-green-800"
+              >
+                View all
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+              {relatedBooks.map((related) => (
+                <BookTile key={related.id} book={related} />
+              ))}
+            </div>
+          </section>
+        )}
       </main>
     </>
   );

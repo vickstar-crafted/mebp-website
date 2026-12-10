@@ -4,7 +4,7 @@ import { useCustomer } from "@/context/CustomerContext";
 
 import Label from "@/components/ui/Label";
 import Input from "@/components/ui/Input";
-import Textarea from "@/components/ui/Textarea";
+import LocationInput from "@/components/LocationInput";
 import SectionTitle from "@/components/ui/SectionTitle";
 
 export default function CustomerForm() {
@@ -133,13 +133,14 @@ export default function CustomerForm() {
             </span>
           </Label>
 
-          <Textarea
+          <LocationInput
+            multiline
             rows={4}
-            placeholder="Enter delivery address"
+            placeholder="House number, street, area, city and state"
             value={customer.address}
-            onChange={(e) =>
+            onValueChange={(address) =>
               updateCustomer({
-                address: e.target.value,
+                address,
               })
             }
             className={

@@ -31,19 +31,22 @@ export default function CartItem({
         shadow-sm
       "
     >
-      <div className="flex gap-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
 
         <img
           src={`https://opigtrpgtyssktfybqqy.supabase.co/storage/v1/object/public/book-covers/${item.slug}.jpg`}
           alt={item.title}
+          loading="lazy"
           className="
-            w-24
-            h-32
-            object-cover
+            aspect-[7/5]
+            w-full
+            self-start
             rounded-lg
             border
+            object-cover
             shadow-sm
-            flex-shrink-0
+            sm:w-48
+            sm:flex-shrink-0
           "
         />
 
@@ -53,7 +56,7 @@ export default function CartItem({
             {item.category_name || "Educational Book"}
           </p>
 
-          <h2 className="text-xl font-semibold text-gray-900">
+          <h2 className="text-lg font-semibold text-gray-900 sm:text-xl">
             {item.title}
           </h2>
 

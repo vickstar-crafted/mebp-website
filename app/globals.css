@@ -2,6 +2,12 @@
 
 @import "tw-animate-css";
 
+/* Dark colours live in their own file. */
+@import "./dark-mode.css";
+
+/* Lets pages write dark:... classes that follow the light/dark switch. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

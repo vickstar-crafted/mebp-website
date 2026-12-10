@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { getMyOrders } from "@/lib/services/sales-orders";
+import OrdersListView from "@/components/orders/OrdersListView";
+
+export default async function AgentOrdersPage() {
+  const orders = await getMyOrders("agent");
+
+  return (
+    <section className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900">My Orders</h2>
+          <p className="mt-1 text-sm text-gray-600">
+            Orders you have recorded. The Admin team handles everything after
+            an order is submitted.
+          </p>
+        </div>
+
+        <Link
+          href="/agent/orders/new"
+          className="inline-flex min-h-11 items-center rounded-lg bg-green-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-green-800"
+        >
+          + New Order
+        </Link>
+      </div>
+
+      <OrdersListView orders={orders} basePath="/agent" />
+    </section>
+  );
+}

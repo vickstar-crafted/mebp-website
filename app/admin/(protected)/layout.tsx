@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import LogoutButton from "@/components/LogoutButton";
+import PortalBrand from "@/components/PortalBrand";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -19,21 +21,22 @@ export default async function AdminLayout({
   const navigation = [
     { label: "Dashboard", href: "/admin" },
     { label: "Orders", href: "/admin/orders" },
+    { label: "Staff & Agent Orders", href: "/admin/sales-orders" },
     { label: "User Management", href: "/admin/users" },
     { label: "Books", href: "/admin/books" },
     { label: "Schools", href: "/admin/schools" },
+    { label: "Agent Schools", href: "/admin/agent-schools" },
     { label: "Analytics", href: "/admin/analytics" },
+    { label: "Reports", href: "/admin/reports" },
+    { label: "Discounts", href: "/admin/discounts" },
+    { label: "Audit Log", href: "/admin/audit" },
   ];
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 text-gray-900 lg:flex-row">
       <aside className="flex w-full shrink-0 flex-col border-b border-gray-200 bg-white lg:min-h-screen lg:w-64 lg:border-b-0 lg:border-r">
         <div className="border-b border-gray-100 px-5 py-5">
-          <Link href="/admin" className="inline-block">
-            <h1 className="text-xl font-bold tracking-tight text-green-700">
-              MEBP Admin
-            </h1>
-          </Link>
+          <PortalBrand href="/admin" label="Admin Portal" large />
           <p className="mt-1 text-xs text-gray-500">
             Order Management System
           </p>
@@ -67,7 +70,8 @@ export default async function AdminLayout({
               {user.email}
             </p>
 
-            <div className="shrink-0">
+            <div className="flex shrink-0 items-center gap-2">
+              <ThemeToggle />
               <LogoutButton />
             </div>
           </div>

@@ -30,7 +30,10 @@ export default function MiniCart() {
         className="
           relative
           flex
+          min-h-10
+          min-w-10
           items-center
+          justify-center
           gap-2
 
           text-green-700
@@ -75,7 +78,7 @@ export default function MiniCart() {
           )}
         </div>
 
-        <span>Cart</span>
+        <span className="hidden sm:inline">Cart</span>
       </Link>
 
       {/* Dropdown */}
@@ -142,8 +145,9 @@ export default function MiniCart() {
                   src={`https://opigtrpgtyssktfybqqy.supabase.co/storage/v1/object/public/book-covers/${item.slug}.jpg`}
                   alt={item.title}
                   className="
-                    w-12
-                    h-16
+                    h-12
+                    w-[68px]
+                    shrink-0
                     rounded
                     border
                     object-cover

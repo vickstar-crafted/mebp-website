@@ -48,31 +48,31 @@ export default function Footer() {
               Quick Links
             </h3>
 
-            <div className="flex flex-col gap-3 text-sm">
+            <div className="flex flex-col text-sm">
               <Link
                 href="/"
-                className="text-gray-600 transition-colors hover:text-green-700"
+                className="block py-1.5 text-gray-600 transition-colors hover:text-green-700"
               >
                 Home
               </Link>
 
               <Link
                 href="/books"
-                className="text-gray-600 transition-colors hover:text-green-700"
+                className="block py-1.5 text-gray-600 transition-colors hover:text-green-700"
               >
                 Our Books
               </Link>
 
               <Link
                 href="/about"
-                className="text-gray-600 transition-colors hover:text-green-700"
+                className="block py-1.5 text-gray-600 transition-colors hover:text-green-700"
               >
                 About Us
               </Link>
 
               <Link
                 href="/contact"
-                className="text-gray-600 transition-colors hover:text-green-700"
+                className="block py-1.5 text-gray-600 transition-colors hover:text-green-700"
               >
                 Contact Us
               </Link>
@@ -110,31 +110,31 @@ export default function Footer() {
                   className="mt-0.5 shrink-0 text-green-700"
                 />
 
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col">
                   <a
                     href="tel:08033961238"
-                    className="transition-colors hover:text-green-700"
+                    className="inline-block py-1 transition-colors hover:text-green-700"
                   >
                     08033961238
                   </a>
 
                   <a
                     href="tel:08023010713"
-                    className="transition-colors hover:text-green-700"
+                    className="inline-block py-1 transition-colors hover:text-green-700"
                   >
                     08023010713
                   </a>
 
                   <a
                     href="tel:08029080363"
-                    className="transition-colors hover:text-green-700"
+                    className="inline-block py-1 transition-colors hover:text-green-700"
                   >
                     08029080363
                   </a>
 
                   <a
                     href="tel:08051153359"
-                    className="transition-colors hover:text-green-700"
+                    className="inline-block py-1 transition-colors hover:text-green-700"
                   >
                     08051153359
                   </a>
@@ -150,7 +150,7 @@ export default function Footer() {
 
                 <a
                   href="mailto:mebpubltd@gmail.com"
-                  className="transition-colors hover:text-green-700"
+                  className="inline-block py-1 transition-colors hover:text-green-700"
                 >
                   mebpubltd@gmail.com
                 </a>

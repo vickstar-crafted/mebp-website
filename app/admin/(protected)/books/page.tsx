@@ -1,17 +1,27 @@
 
 import PageHeader from "@/components/ui/PageHeader";
-import { getBooksForPricing } from "@/lib/services/book-pricing";
+import { getAdminBooks } from "@/lib/services/admin-books";
 import BookCatalogue from "./BookCatalogue";
+import CoverOptimiser from "./CoverOptimiser";
+import { getCoverStatus } from "@/lib/covers";
 
 export default async function AdminBooksPage() {
-  const books = await getBooksForPricing();
+  const books = await getAdminBooks();
+  const coverStatus = await getCoverStatus().catch(() => null);
 
   return (
     <div className="space-y-8">
       <PageHeader
         title="Book Management"
-        description="Manage your book catalogue and standard pricing."
+        description="Add books, set prices, count stock and mark books out of stock."
       />
+
+      {coverStatus && (
+        <CoverOptimiser
+          largeCount={coverStatus.largeCount}
+          largeBytes={coverStatus.largeBytes}
+        />
+      )}
 
       <BookCatalogue books={books} />
     </div>

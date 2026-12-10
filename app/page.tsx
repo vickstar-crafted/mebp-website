@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import Navbar from "@/components/Navbar";
+import BookTile from "@/components/BookTile";
 import { supabase } from "@/lib/supabase";
 
 export const metadata: Metadata = {
@@ -44,10 +45,40 @@ export const metadata: Metadata = {
   },
 };
 
+/** Picks one random item from each group (server-side, per render). */
+function pickOnePerGroup<T>(groups: T[][]): T[] {
+  return groups.map(
+    (group) => group[Math.floor(Math.random() * group.length)]
+  );
+}
+
 export default async function Home() {
   const { data: categories } = await supabase
     .from("categories")
     .select("id, name");
+
+  const { data: allBookRows } = await supabase
+    .from("books")
+    .select("id, slug, title, category_name, in_stock")
+    .eq("in_stock", true)
+    .order("display_order", { ascending: true });
+
+  /* One random in-stock book from each category. */
+  const booksByCategory = new Map<
+    string,
+    NonNullable<typeof allBookRows>
+  >();
+
+  for (const row of allBookRows ?? []) {
+    if (!row.category_name) continue;
+    const group = booksByCategory.get(row.category_name) ?? [];
+    group.push(row);
+    booksByCategory.set(row.category_name, group);
+  }
+
+  const featuredBooks = pickOnePerGroup(
+    Array.from(booksByCategory.values())
+  );
 
   /*
    * Structured data for the homepage.
@@ -149,6 +180,37 @@ export default async function Home() {
 
           </div>
         </section>
+
+        {/* FEATURED BOOKS */}
+        {featuredBooks.length > 0 && (
+          <section className="mx-auto max-w-7xl px-6 pt-16 md:px-10">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-wider text-green-700">
+                  Our Books
+                </p>
+
+                <h2 className="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl">
+                  Popular Titles
+                </h2>
+              </div>
+
+              <Link
+                href="/books"
+                className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-green-700 transition hover:text-green-800"
+              >
+                View all books
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-5">
+              {featuredBooks.map((book) => (
+                <BookTile key={book.id} book={book} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ABOUT / INTRODUCTION */}
         <section className="mx-auto max-w-7xl px-6 py-20 md:px-10">
@@ -277,7 +339,7 @@ export default async function Home() {
 
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-5">
 
               {categories?.map((category) => (
 
@@ -286,7 +348,7 @@ export default async function Home() {
                   href={`/books?category=${encodeURIComponent(
                     category.name
                   )}`}
-                  className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-green-300 hover:shadow-md"
+                  className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-green-300 hover:shadow-md sm:p-5"
                 >
 
                   <div className="flex items-center justify-between">
@@ -302,14 +364,12 @@ export default async function Home() {
 
                   </div>
 
-                  <h3 className="mt-6 text-xl font-bold text-gray-900">
+                  <h3 className="mt-5 text-base font-bold leading-snug text-gray-900 sm:text-lg">
                     {category.name}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-6 text-gray-600">
-                    Browse educational books and learning resources in{" "}
-                    {category.name} for Nursery and Primary School
-                    learners.
+                  <p className="mt-1 text-sm text-green-700">
+                    View books
                   </p>
 
                 </Link>

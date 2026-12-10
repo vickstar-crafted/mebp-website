@@ -28,7 +28,7 @@ export default function OrderSummary({
 
   return (
     <>
-      <div className="rounded-2xl border bg-white p-8 shadow-sm">
+      <div className="rounded-2xl border bg-white p-5 shadow-sm sm:p-8">
         <h2 className="mb-6 text-2xl font-bold text-gray-900">
           Order Summary
         </h2>
@@ -57,30 +57,33 @@ export default function OrderSummary({
 
         <CustomerForm />
 
-        <div className="space-y-4">
+        <div className="space-y-3">
+          <WhatsAppCheckout />
+
           <button
             type="button"
             onClick={() => setShowClearModal(true)}
             className="
+              flex
               w-full
+              items-center
+              justify-center
+              gap-2
               rounded-xl
-              bg-red-600
-              py-3
-              text-white
-              transition-all
+              py-2.5
+              text-sm
+              font-medium
+              text-gray-500
+              transition-colors
               duration-200
-              hover:bg-red-700
-              active:scale-[0.98]
+              hover:bg-red-50
+              hover:text-red-700
             "
           >
-            <span className="flex items-center justify-center gap-2">
-              <Trash2 size={18} />
+            <Trash2 size={16} />
 
-              <span>Clear Cart</span>
-            </span>
+            <span>Clear cart</span>
           </button>
-
-          <WhatsAppCheckout />
         </div>
       </div>
 
