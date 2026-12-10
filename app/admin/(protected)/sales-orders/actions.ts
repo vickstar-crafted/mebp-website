@@ -56,3 +56,54 @@ export async function updateSalesOrderStatusAction(
 
   return { success: true, message: "Order status updated successfully." };
 }
+
+export type ApprovalState = { success: boolean; message: string };
+
+export async function approveSalesOrderAction(
+  _prev: ApprovalState,
+  formData: FormData
+): Promise<ApprovalState> {
+  const { supabase } = await requireAdmin();
+  const orderId = String(formData.get("orderId") ?? "").trim();
+
+  if (!UUID_PATTERN.test(orderId)) {
+    return { success: false, message: "Invalid order ID." };
+  }
+
+  const { error } = await supabase.rpc("admin_approve_sales_order", {
+    p_order_id: orderId,
+  });
+
+  if (error) {
+    return { success: false, message: error.message };
+  }
+
+  revalidatePath("/admin/sales-orders", "layout");
+  revalidatePath("/admin");
+  return { success: true, message: "Order approved." };
+}
+
+export async function rejectSalesOrderAction(
+  _prev: ApprovalState,
+  formData: FormData
+): Promise<ApprovalState> {
+  const { supabase } = await requireAdmin();
+  const orderId = String(formData.get("orderId") ?? "").trim();
+
+  if (!UUID_PATTERN.test(orderId)) {
+    return { success: false, message: "Invalid order ID." };
+  }
+
+  const { error } = await supabase.rpc("admin_reject_sales_order", {
+    p_order_id: orderId,
+    p_reason: String(formData.get("reason") ?? "").trim(),
+  });
+
+  if (error) {
+    return { success: false, message: error.message };
+  }
+
+  revalidatePath("/admin/sales-orders", "layout");
+  revalidatePath("/admin");
+  return { success: true, message: "Order not approved. The staff member can see your reason." };
+}

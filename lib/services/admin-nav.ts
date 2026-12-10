@@ -7,6 +7,10 @@ export type AdminNavCounts = {
   websiteOrders: number;
   teamOrders: number;
   schoolRequests: number;
+  /** Staff and agent orders the admin has not yet approved or rejected. */
+  needApproval: number;
+  /** Payments collected by staff that are waiting for the admin. */
+  pendingCollections: number;
 };
 
 /**
@@ -18,7 +22,13 @@ export async function getAdminNavCounts(): Promise<AdminNavCounts> {
 
   const safe = (promise: Promise<number>) => promise.catch(() => 0);
 
-  const [websiteOrders, teamOrders, schoolRequests] = await Promise.all([
+  const [
+    websiteOrders,
+    teamOrders,
+    schoolRequests,
+    needApproval,
+    pendingCollections,
+  ] = await Promise.all([
     safe(countRows(supabase, "enquiries", { status: "Pending" })),
     safe(countRows(supabase, "sales_orders", { status: "Pending" })),
     safe(
@@ -26,7 +36,27 @@ export async function getAdminNavCounts(): Promise<AdminNavCounts> {
         status: "pending",
       })
     ),
+    safe(
+      Promise.resolve(
+        supabase
+          .from("sales_orders")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "Pending")
+          .is("approved_at", null)
+          .then(({ count, error }) => {
+            if (error) throw new Error(error.message);
+            return count ?? 0;
+          })
+      )
+    ),
+    safe(countRows(supabase, "payment_collections", { status: "pending" })),
   ]);
 
-  return { websiteOrders, teamOrders, schoolRequests };
+  return {
+    websiteOrders,
+    teamOrders,
+    schoolRequests,
+    needApproval,
+    pendingCollections,
+  };
 }

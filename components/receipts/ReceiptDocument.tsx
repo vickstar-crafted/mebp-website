@@ -19,6 +19,7 @@ const METHOD: Record<string, string> = {
   cash: "Cash",
   pos: "POS",
   bank_transfer: "Bank transfer",
+  cheque: "Cheque",
   paystack: "Paystack (online)",
   other: "Other",
 };

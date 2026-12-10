@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getMyOrderById } from "@/lib/services/sales-orders";
 import OrderDetailView from "@/components/orders/OrderDetailView";
+import StaffCollections from "@/components/collections/StaffCollections";
+import { getMyCollections } from "@/lib/services/collections";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -39,6 +41,13 @@ export default async function StaffOrderPage({
       )}
 
       <OrderDetailView order={order} />
+
+      {order.approved_at && order.status !== "Cancelled" && (
+        <StaffCollections
+          orderId={order.id}
+          collections={await getMyCollections(order.id)}
+        />
+      )}
     </section>
   );
 }

@@ -27,8 +27,30 @@ export default function OrderDetailView({
     });
   }
 
+  const teamView = !createdByName;
+  const rejected = order.status === "Cancelled" && Boolean(order.rejection_reason);
+  const waiting = order.status === "Pending" && !order.approved_at;
+
   return (
     <div className="space-y-6">
+      {teamView && rejected && (
+        <p role="status" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-base text-red-800">
+          <span className="font-semibold">The office did not approve this order.</span>{" "}
+          Reason: {order.rejection_reason}
+        </p>
+      )}
+      {teamView && waiting && (
+        <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-base text-amber-900">
+          <span className="font-semibold">Waiting for the office to approve this order.</span>{" "}
+          You can record payments once it is approved.
+        </p>
+      )}
+      {teamView && !waiting && !rejected && order.approved_at && order.status !== "Cancelled" && (
+        <p role="status" className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-base text-green-800">
+          <span className="font-semibold">Approved by the office.</span>
+        </p>
+      )}
+
       <Card>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">

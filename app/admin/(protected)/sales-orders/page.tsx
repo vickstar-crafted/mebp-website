@@ -50,7 +50,14 @@ export default async function AdminSalesOrdersPage() {
                         {order.school_name}
                       </p>
                     </div>
-                    <StatusBadge status={order.status} />
+                    <div className="flex flex-col items-end gap-1">
+                      <StatusBadge status={order.status} />
+                      {order.status === "Pending" && !order.approved_at && (
+                        <span className="text-xs font-semibold text-amber-700">
+                          Needs your approval
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <p className="mt-3 text-sm text-gray-600">
@@ -106,6 +113,11 @@ export default async function AdminSalesOrdersPage() {
                     </TableCell>
                     <TableCell className="text-center">
                       <StatusBadge status={order.status} />
+                      {order.status === "Pending" && !order.approved_at && (
+                        <p className="mt-1 text-xs font-semibold text-amber-700">
+                          Needs your approval
+                        </p>
+                      )}
                     </TableCell>
                     <TableCell>{formatDate(order.created_at)}</TableCell>
                   </TableRow>

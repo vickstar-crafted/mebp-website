@@ -6,6 +6,20 @@ export const metadata = { title: "Help" };
 
 const GUIDES: Guide[] = [
   {
+    question: "Why does my order say Waiting for approval?",
+    steps: [
+      "The office looks at every order before it goes ahead. Until they approve it, it says Waiting for approval.",
+      "If they do not approve it, the order is cancelled and you will see the reason on the order.",
+    ],
+  },
+  {
+    question: "How do I pay for my books?",
+    steps: [
+      "You pay the office in person, by cash, bank transfer or POS.",
+      "The office records the payment for you. You do not record payments in this portal.",
+    ],
+  },
+  {
     question: "How do I place an order for a school or customer?",
     steps: [
       "Tap New Order. It is the green button on the Home page, and it is always in the menu.",

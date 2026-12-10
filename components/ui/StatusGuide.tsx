@@ -18,13 +18,13 @@ export default function StatusGuide({
       name: "Processing",
       style: "bg-blue-100 text-blue-800",
       text: team
-        ? "The office is working on it, or part of it has been supplied."
-        : "You are working on it, or part of it has been supplied.",
+        ? "The office is working on it. Part of it may be supplied, or it may be supplied and waiting for payment."
+        : "Being supplied, or supplied and still waiting for payment.",
     },
     {
       name: "Completed",
       style: "bg-green-100 text-green-800",
-      text: "Everything has been supplied.",
+      text: "Everything has been supplied and fully paid.",
     },
     {
       name: "Cancelled",

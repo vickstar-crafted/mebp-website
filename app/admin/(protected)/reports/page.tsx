@@ -5,7 +5,7 @@ import { formatNaira } from "@/lib/company";
 import { getReportData, parseReportFilters } from "@/lib/services/reports";
 
 const METHOD: Record<string, string> = {
-  cash: "Cash", pos: "POS", bank_transfer: "Bank transfer", paystack: "Paystack (online)", other: "Other",
+  cash: "Cash", pos: "POS", bank_transfer: "Bank transfer", cheque: "Cheque", paystack: "Paystack (online)", other: "Other",
 };
 const ROLE: Record<string, string> = { staff: "Staff", agent: "Agent", website: "Website" };
 

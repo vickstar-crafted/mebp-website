@@ -16,6 +16,8 @@ export type SalesOrderSummary = {
   total_books: number;
   total_copies: number;
   created_at: string;
+  approved_at: string | null;
+  rejection_reason: string | null;
 };
 
 export type SalesOrderItem = {
@@ -39,7 +41,7 @@ export type OrderableBook = {
 };
 
 const SUMMARY_COLUMNS =
-  "id, order_reference, school_name, phone, location, status, total_books, total_copies, created_at";
+  "id, order_reference, school_name, phone, location, status, total_books, total_copies, created_at, approved_at, rejection_reason";
 
 /**
  * Resolves the signed-in staff member or agent for server actions.

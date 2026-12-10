@@ -6,6 +6,24 @@ export const metadata = { title: "Help" };
 
 const GUIDES: Guide[] = [
   {
+    question: "I collected money from a school. How do I record it?",
+    steps: [
+      "Open My Orders and tap the order. You can only record a payment once the office has approved it.",
+      "Scroll to Payments I collected.",
+      "Type the amount you collected, choose Cash, Bank transfer or Cheque, and type the transfer reference or cheque number if it asks.",
+      "Tap Check this payment. Read the amount and the way it was paid, then tap Yes, save this payment.",
+      "The office checks it and confirms it. Until then it says Waiting for the office. If they do not accept it, you will see why, and you can record it again.",
+      "You cannot change a payment after saving it, so check the amount carefully.",
+    ],
+  },
+  {
+    question: "Why does my order say Waiting for approval?",
+    steps: [
+      "The office looks at every order before it goes ahead. Until they approve it, it says Waiting for approval.",
+      "If they do not approve it, the order is cancelled and you will see the reason on the order.",
+    ],
+  },
+  {
     question: "How do I place an order for a school or customer?",
     steps: [
       "Tap New Order. It is the green button on the Home page, and it is always in the menu.",

@@ -27,6 +27,7 @@ export type ReceiptRow = {
   issued_at: string | null;
   voided_at: string | null;
   void_reason: string | null;
+  payment_due_date: string | null;
 };
 
 export type ReceiptLine = {
@@ -45,7 +46,7 @@ export type ReceiptLine = {
 export type PaymentRow = {
   id: string;
   amount: number | string;
-  method: "cash" | "pos" | "bank_transfer" | "paystack" | "other";
+  method: "cash" | "pos" | "bank_transfer" | "cheque" | "paystack" | "other";
   reference: string | null;
   note: string | null;
   received_at: string;
@@ -67,7 +68,8 @@ export type PaymentLinkRow = {
 const RECEIPT_COLUMNS = `id, receipt_number, status, order_source, enquiry_id, sales_order_id,
   order_reference, customer_name, school_name, phone, location, recorded_by_name,
   recorded_by_role, default_discount_percent, discount_percent, discount_reason,
-  subtotal, discount_amount, total, notes, created_at, issued_at, voided_at, void_reason`;
+  subtotal, discount_amount, total, notes, created_at, issued_at, voided_at, void_reason,
+  payment_due_date`;
 
 export function amountPaid(payments: PaymentRow[]) {
   return payments

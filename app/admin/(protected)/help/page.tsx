@@ -6,6 +6,47 @@ export const metadata = { title: "How do I...?" };
 
 const GUIDES: Guide[] = [
   {
+    question: "A staff member or agent sent an order. How do I approve it?",
+    steps: [
+      "Open Staff & Agent Orders. Orders waiting for you say Needs your approval.",
+      "Open the order and check the books and the number of copies.",
+      "Click Approve this order. Now you can prepare a receipt, and the staff member can record payments for it.",
+      "If something is wrong, click Do not approve this order and type the reason. The order is cancelled and the staff member sees your reason.",
+      "You can only reject an order before it is approved.",
+    ],
+    link: { href: "/admin/sales-orders", label: "Go to Staff & Agent Orders" },
+  },
+  {
+    question: "Staff recorded money they collected. How do I confirm it?",
+    steps: [
+      "Open Payments to Confirm in the menu. The green number shows how many are waiting.",
+      "Check that you really received the money (in your hand or in the bank). For a cheque, wait until it has cleared.",
+      "Choose which receipt the money is for, then click Yes, I received this money. It becomes a real payment on that receipt.",
+      "If it is wrong or you did not receive it, click Do not accept this payment and type why. The staff member sees your reason and can record it again.",
+      "Agents do not record payments. When an agent pays you in person, record it yourself on the receipt.",
+    ],
+    link: { href: "/admin/collections", label: "Go to Payments to Confirm" },
+  },
+  {
+    question: "When does an order become Completed?",
+    steps: [
+      "An order is Completed only when all the books have been supplied AND the receipts are paid in full.",
+      "If everything is supplied but some money is still owed, the order stays on Processing.",
+      "If a payment is reversed, a Completed order goes back to Processing.",
+      "Who Owes Us shows every balance still unpaid.",
+    ],
+    link: { href: "/admin/debtors", label: "See who owes us" },
+  },
+  {
+    question: "How do I see who owes us money, and set a due date?",
+    steps: [
+      "Open Who Owes Us in the menu. It lists every school and customer with an unpaid balance, biggest first.",
+      "To note when they promised to pay, open the receipt and use Payment due date. This is optional.",
+      "A balance is marked late once its due date has passed.",
+    ],
+    link: { href: "/admin/debtors", label: "Go to Who Owes Us" },
+  },
+  {
     question: "How do I deal with a new customer order?",
     steps: [
       "Open Customer Orders from the menu. New orders show the status Pending.",
@@ -28,7 +69,7 @@ const GUIDES: Guide[] = [
     ],
   },
   {
-    question: "How do I record a payment (cash, POS or bank transfer)?",
+    question: "How do I record a payment (cash, POS, bank transfer or cheque)?",
     steps: [
       "Open the order and find its issued receipt under Receipts and payments.",
       "Choose how the customer paid: Cash, POS, Bank transfer or Other.",

@@ -86,6 +86,7 @@ export default async function ReceiptPage({
             paid={paid}
             payments={payments}
             links={links}
+            dueDate={receipt.payment_due_date}
           />
         </>
       )}

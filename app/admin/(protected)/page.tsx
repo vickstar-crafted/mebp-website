@@ -7,6 +7,7 @@ import Delta from "@/components/analytics/Delta";
 import StatusBreakdown from "@/components/analytics/StatusBreakdown";
 import TrendChart from "@/components/analytics/TrendChart";
 import { getDashboardData } from "@/lib/services/admin-insights";
+import { getAdminNavCounts } from "@/lib/services/admin-nav";
 import { currentHour, formatLongDate, plural } from "@/lib/analytics";
 
 function greeting() {
@@ -26,7 +27,14 @@ function formatDate(value: string) {
 }
 
 export default async function AdminDashboard() {
-  const data = await getDashboardData();
+  const [data, counts] = await Promise.all([
+    getDashboardData(),
+    getAdminNavCounts(),
+  ]);
+  const teamWaitingToSupply = Math.max(
+    data.pending.team - counts.needApproval,
+    0
+  );
 
   const attention = [
     {
@@ -36,10 +44,22 @@ export default async function AdminDashboard() {
       action: "Review",
     },
     {
-      count: data.pending.team,
-      text: `${plural(data.pending.team, "staff or agent order")} waiting to be picked up`,
+      count: counts.needApproval,
+      text: `${plural(counts.needApproval, "staff or agent order")} waiting for your approval`,
       href: "/admin/sales-orders",
       action: "Review",
+    },
+    {
+      count: teamWaitingToSupply,
+      text: `${plural(teamWaitingToSupply, "approved staff or agent order")} waiting to be supplied`,
+      href: "/admin/sales-orders",
+      action: "Review",
+    },
+    {
+      count: counts.pendingCollections,
+      text: `${plural(counts.pendingCollections, "payment")} collected by staff to confirm`,
+      href: "/admin/collections",
+      action: "Confirm",
     },
     {
       count: data.pendingRequests,

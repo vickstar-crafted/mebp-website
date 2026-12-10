@@ -308,3 +308,30 @@ export async function createPaymentLink(
     return fail(error, "Unable to create the payment link.");
   }
 }
+
+export async function setReceiptDueDate(
+  _prev: ReceiptActionState,
+  formData: FormData
+): Promise<ReceiptActionState> {
+  const { supabase } = await requireAdmin();
+
+  try {
+    const id = receiptId(formData);
+    const raw = text(formData, "dueDate");
+    if (raw && !/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+      throw new Error("Enter a valid date.");
+    }
+
+    const { error } = await supabase.rpc("admin_set_receipt_due_date", {
+      p_receipt_id: id,
+      p_due: raw || null,
+    });
+    if (error) throw new Error(error.message);
+
+    refresh(id);
+    revalidatePath("/admin/debtors");
+    return { success: true, message: raw ? "Due date saved." : "Due date cleared." };
+  } catch (error) {
+    return fail(error, "Unable to save the due date.");
+  }
+}

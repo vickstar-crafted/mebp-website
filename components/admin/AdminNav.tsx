@@ -9,6 +9,8 @@ type Counts = {
   websiteOrders: number;
   teamOrders: number;
   schoolRequests: number;
+  needApproval: number;
+  pendingCollections: number;
 };
 
 type Item = {
@@ -47,6 +49,19 @@ const GROUPS: { title: string | null; items: Item[] }[] = [
         href: "/admin/sales-orders",
         badge: "teamOrders",
         icon: "M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5",
+      },
+      {
+        label: "Payments to Confirm",
+        hint: "Money your staff collected",
+        href: "/admin/collections",
+        badge: "pendingCollections",
+        icon: "M3 7h18v10H3zM3 11h18M7 15h3",
+      },
+      {
+        label: "Who Owes Us",
+        hint: "Unpaid balances",
+        href: "/admin/debtors",
+        icon: "M12 3v18M16 7.5C16 6 14.2 5 12 5s-4 1-4 2.5S9.8 10 12 10s4 1 4 2.5S14.2 15 12 15s-4-1-4-2.5",
       },
     ],
   },
@@ -317,7 +332,11 @@ export default function AdminNav({
     };
   }, [menuOpen]);
 
-  const total = counts.websiteOrders + counts.teamOrders + counts.schoolRequests;
+  const total =
+    counts.websiteOrders +
+    counts.teamOrders +
+    counts.schoolRequests +
+    counts.pendingCollections;
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900 lg:flex">

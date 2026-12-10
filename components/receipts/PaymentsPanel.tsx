@@ -5,6 +5,7 @@ import {
   createPaymentLink,
   recordPayment,
   reversePayment,
+  setReceiptDueDate,
   voidReceipt,
   type ReceiptActionState,
 } from "@/app/admin/(protected)/receipts/actions";
@@ -19,6 +20,7 @@ const METHOD: Record<string, string> = {
   cash: "Cash",
   pos: "POS",
   bank_transfer: "Bank transfer",
+  cheque: "Cheque",
   paystack: "Paystack (online)",
   other: "Other",
 };
@@ -60,12 +62,14 @@ type Props = {
   paid: number;
   payments: PaymentRow[];
   links: PaymentLinkRow[];
+  dueDate: string | null;
 };
 
-export default function PaymentsPanel({ receiptId, status, balance, paid, payments, links }: Props) {
+export default function PaymentsPanel({ receiptId, status, balance, paid, payments, links, dueDate }: Props) {
   const [payState, payAction, paying] = useActionState(recordPayment, initial);
   const [linkState, linkAction, linking] = useActionState(createPaymentLink, initial);
   const [voidState, voidAction, voiding] = useActionState(voidReceipt, initial);
+  const [dueState, dueAction, savingDue] = useActionState(setReceiptDueDate, initial);
   const open = status === "issued";
 
   return (
@@ -106,7 +110,7 @@ export default function PaymentsPanel({ receiptId, status, balance, paid, paymen
 
         {open && balance > 0 && (
           <form action={payAction} className="mt-5 space-y-4 border-t border-gray-100 pt-5">
-            <h3 className="text-sm font-semibold">Record a payment (cash, POS or transfer)</h3>
+            <h3 className="text-sm font-semibold">Record a payment (cash, POS, transfer or cheque)</h3>
             <input type="hidden" name="receiptId" value={receiptId} />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
@@ -119,12 +123,13 @@ export default function PaymentsPanel({ receiptId, status, balance, paid, paymen
                   <option value="cash">Cash</option>
                   <option value="pos">POS</option>
                   <option value="bank_transfer">Bank transfer</option>
+                  <option value="cheque">Cheque</option>
                   <option value="other">Other</option>
                 </select>
               </label>
               <label className="block">
-                <span className="mb-1 block text-sm font-medium text-gray-700">POS slip / transfer reference</span>
-                <input name="reference" placeholder="Needed for POS and transfer" className={field} />
+                <span className="mb-1 block text-sm font-medium text-gray-700">POS slip, transfer reference or cheque number</span>
+                <input name="reference" placeholder="Needed for POS, transfer and cheque" className={field} />
               </label>
               <label className="block">
                 <span className="mb-1 block text-sm font-medium text-gray-700">Date received</span>
@@ -143,6 +148,28 @@ export default function PaymentsPanel({ receiptId, status, balance, paid, paymen
           </form>
         )}
       </section>
+
+      {open && (
+        <section className="rounded-xl border border-gray-200 bg-white p-5 sm:p-6">
+          <h2 className="font-semibold">Payment due date</h2>
+          <p className="mt-1 text-sm text-gray-600">
+            Optional. If the school will pay later, set the date they promised. It shows on the
+            Who Owes Us page, and the balance is marked late after this date.
+          </p>
+          <form action={dueAction} className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <input type="hidden" name="receiptId" value={receiptId} />
+            <label className="block">
+              <span className="mb-1 block text-sm font-medium text-gray-700">Due date</span>
+              <input type="date" name="dueDate" defaultValue={dueDate ?? ""} className={field} />
+            </label>
+            <button type="submit" disabled={savingDue}
+              className="rounded-lg border border-green-700 px-5 py-3 text-sm font-semibold text-green-700 hover:bg-green-50 disabled:opacity-60 sm:py-2.5">
+              {savingDue ? "Saving..." : "Save due date"}
+            </button>
+          </form>
+          <div className="mt-3"><Message state={dueState} /></div>
+        </section>
+      )}
 
       {open && (
         <section className="rounded-xl border border-gray-200 bg-white p-5 sm:p-6">

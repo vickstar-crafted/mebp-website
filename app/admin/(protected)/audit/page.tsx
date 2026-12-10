@@ -18,6 +18,7 @@ const ENTITY_LABEL: Record<string, string> = {
   receipts: "Receipts",
   payments: "Payments",
   payment_links: "Payment links",
+  payment_collections: "Payments collected by staff",
 };
 
 const field =

@@ -51,7 +51,19 @@ export default function OrdersListView({
                 </p>
               </div>
 
-              <StatusBadge status={order.status} />
+              <div className="flex flex-col items-end gap-1">
+                <StatusBadge status={order.status} />
+                {order.status === "Pending" && !order.approved_at && (
+                  <span className="text-xs font-semibold text-amber-700">
+                    Waiting for approval
+                  </span>
+                )}
+                {order.status === "Cancelled" && order.rejection_reason && (
+                  <span className="text-xs font-semibold text-red-700">
+                    Not approved
+                  </span>
+                )}
+              </div>
             </div>
 
             <p className="mt-3 text-sm text-gray-600">
