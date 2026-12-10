@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useActionState, useMemo, useRef, useState } from "react";
 import LocationInput from "@/components/LocationInput";
 import {
   createSalesOrderAction,
@@ -36,6 +36,17 @@ export default function NewOrderForm({
     initialState
   );
 
+  const formRef = useRef<HTMLFormElement>(null);
+  const [review, setReview] = useState<{
+    school: string;
+    phone: string;
+    location: string;
+    notes: string;
+  } | null>(null);
+  // The check closes by itself once the server answers (a new `state`).
+  const [reviewedAt, setReviewedAt] = useState<CreateOrderState | null>(null);
+  const showReview = review !== null && reviewedAt === state;
+
   const [search, setSearch] = useState("");
   const [quantities, setQuantities] = useState<Record<number, number>>({});
 
@@ -67,6 +78,22 @@ export default function NewOrderForm({
     return matches.slice(0, MAX_SEARCH_RESULTS);
   }, [books, quantities, query]);
 
+  function openReview() {
+    const form = formRef.current;
+    if (!form || !form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const text = (name: string) => String(data.get(name) ?? "").trim();
+
+    setReview({
+      school: text("schoolName"),
+      phone: text("phone"),
+      location: text("location"),
+      notes: text("notes"),
+    });
+    setReviewedAt(state);
+  }
+
   function addBook(id: number) {
     setQuantities((current) => ({ ...current, [id]: 1 }));
   }
@@ -96,7 +123,7 @@ export default function NewOrderForm({
   );
 
   return (
-    <form action={formAction} className="space-y-6">
+    <form ref={formRef} action={formAction} className="space-y-6">
       <section className="space-y-5 rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
         <h2 className="text-lg font-semibold text-gray-900">
           Step 1: Who is this order for?
@@ -329,13 +356,140 @@ export default function NewOrderForm({
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={pending || selected.length === 0}
-        className="min-h-12 w-full rounded-lg bg-green-700 px-6 py-3 text-base font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-      >
-        {pending ? "Sending order..." : "Send Order to the Office"}
-      </button>
+      <div>
+        <button
+          type="button"
+          onClick={openReview}
+          disabled={pending || selected.length === 0}
+          className="min-h-12 w-full rounded-lg bg-green-700 px-6 py-3 text-base font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+        >
+          Check and Send Order
+        </button>
+        <p className="mt-2 text-sm text-gray-600">
+          You will see a final check before the order is sent.
+        </p>
+      </div>
+
+      {showReview && review && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4"
+          role="presentation"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="final-check-title"
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && !pending) setReview(null);
+            }}
+            className="flex max-h-[92vh] w-full max-w-lg flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-2xl"
+          >
+            <div className="overflow-y-auto p-5 sm:p-6">
+              <h2
+                id="final-check-title"
+                className="text-xl font-bold text-gray-900"
+              >
+                Please check your order
+              </h2>
+              <p className="mt-1 text-base text-gray-600">
+                Read it through once more before you send it.
+              </p>
+
+              <dl className="mt-4 space-y-3 text-base">
+                <div>
+                  <dt className="text-sm font-semibold text-gray-500">
+                    Order is for
+                  </dt>
+                  <dd className="font-semibold text-gray-900">
+                    {review.school}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-semibold text-gray-500">
+                    Phone number
+                  </dt>
+                  <dd className="text-gray-900">
+                    {review.phone || "None given"}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-semibold text-gray-500">
+                    Location
+                  </dt>
+                  <dd className="text-gray-900">
+                    {review.location || "None given"}
+                  </dd>
+                </div>
+                {review.notes && (
+                  <div>
+                    <dt className="text-sm font-semibold text-gray-500">
+                      Notes
+                    </dt>
+                    <dd className="whitespace-pre-line text-gray-900">
+                      {review.notes}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+
+              <h3 className="mt-5 text-sm font-semibold text-gray-500">
+                Books ordered
+              </h3>
+              <ul className="mt-1 divide-y divide-gray-100 rounded-lg border border-gray-200">
+                {selected.map(({ book, quantity }) => (
+                  <li
+                    key={book.id}
+                    className="flex items-start justify-between gap-3 px-3 py-2"
+                  >
+                    <span className="min-w-0 text-base text-gray-900">
+                      {book.title}
+                      {quantity >= 100 && (
+                        <span className="mt-0.5 block text-sm font-semibold text-amber-700">
+                          That is a lot of copies. Is the number right?
+                        </span>
+                      )}
+                    </span>
+                    <span className="shrink-0 text-base font-bold text-gray-900">
+                      × {quantity.toLocaleString()}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-3 text-base font-semibold text-gray-900">
+                Total: {selected.length}{" "}
+                {selected.length === 1 ? "book" : "books"} ·{" "}
+                {totalCopies.toLocaleString()}{" "}
+                {totalCopies === 1 ? "copy" : "copies"}
+              </p>
+
+              <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900">
+                After you send it, you cannot change this order. If something
+                is wrong later, ask the office to cancel it and send a new one.
+              </p>
+            </div>
+
+            <div className="flex flex-col-reverse gap-2 border-t border-gray-200 p-4 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                autoFocus
+                disabled={pending}
+                onClick={() => setReview(null)}
+                className="min-h-12 rounded-lg border border-gray-300 px-5 text-base font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+              >
+                Go back and change
+              </button>
+              <button
+                type="submit"
+                disabled={pending}
+                className="min-h-12 rounded-lg bg-green-700 px-5 text-base font-semibold text-white hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {pending ? "Sending order..." : "Yes, send this order"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </form>
   );
 }
