@@ -41,9 +41,12 @@ type Review = {
 export default function StaffCollections({
   orderId,
   collections,
+  canLog = true,
 }: {
   orderId: string;
   collections: CollectionRow[];
+  /** False once the order is paid in full: no more money can be logged. */
+  canLog?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(logCollectionAction, initial);
   const formRef = useRef<HTMLFormElement>(null);
@@ -114,7 +117,18 @@ export default function StaffCollections({
         </ul>
       )}
 
-      <form ref={formRef} action={formAction} className="mt-5 space-y-4 border-t border-gray-100 pt-5">
+      {!canLog && (
+        <p className="mt-5 border-t border-gray-100 pt-5 text-base font-medium text-green-700">
+          This order is paid in full. No more payments are needed.
+        </p>
+      )}
+
+      <form
+        ref={formRef}
+        action={formAction}
+        hidden={!canLog}
+        className="mt-5 space-y-4 border-t border-gray-100 pt-5"
+      >
         <h3 className="text-lg font-semibold text-gray-900">Record a payment I collected</h3>
         <input type="hidden" name="orderId" value={orderId} />
 

@@ -63,7 +63,11 @@ export default async function AdminSalesOrderPage({
         </>
       )}
 
-      <SalesOrderStatusEditor orderId={order.id} currentStatus={order.status} />
+      <SalesOrderStatusEditor
+        orderId={order.id}
+        currentStatus={order.status}
+        canReopen={!order.rejection_reason}
+      />
     </div>
   );
 }

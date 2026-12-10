@@ -4,24 +4,27 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { updateSalesOrderStatusAction } from "../actions";
 
-const STATUSES = ["Pending", "Processing", "Completed", "Cancelled"] as const;
-
 type Props = {
   orderId: string;
   currentStatus: string;
+  /** True when the order was cancelled by hand (not rejected) and can be re-opened. */
+  canReopen: boolean;
 };
 
 export default function SalesOrderStatusEditor({
   orderId,
   currentStatus,
+  canReopen,
 }: Props) {
-  const [status, setStatus] = useState(currentStatus);
+  const [confirming, setConfirming] = useState(false);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
-  function handleSave() {
+  const cancelled = currentStatus === "Cancelled";
+
+  function change(status: "Cancelled" | "Pending") {
     setMessage("");
     setSuccess(false);
 
@@ -30,6 +33,7 @@ export default function SalesOrderStatusEditor({
 
       setMessage(result.message);
       setSuccess(result.success);
+      setConfirming(false);
 
       if (result.success) {
         router.refresh();
@@ -38,44 +42,72 @@ export default function SalesOrderStatusEditor({
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
-      <h2 className="mb-4 text-lg font-semibold text-gray-900">
-        Update Status
-      </h2>
+    <section className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
+      <h2 className="text-lg font-semibold text-gray-900">Order status</h2>
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
-        <div className="flex-1">
-          <label
-            htmlFor="sales-order-status"
-            className="mb-2 block text-sm font-medium text-gray-700"
-          >
-            Status
-          </label>
+      <p className="mt-2 text-base text-gray-700">
+        This order is <strong>{currentStatus}</strong>.
+      </p>
+      <p className="mt-1 text-sm text-gray-600">
+        The status changes by itself: it becomes Processing when you supply
+        books, and Completed when everything is supplied and fully paid. You
+        only need to use this box to cancel an order.
+      </p>
 
-          <select
-            id="sales-order-status"
-            value={status}
-            onChange={(event) => setStatus(event.target.value)}
-            disabled={isPending}
-            className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-gray-900 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100"
-          >
-            {STATUSES.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
-
+      {!cancelled && !confirming && (
         <button
           type="button"
-          onClick={handleSave}
-          disabled={isPending || status === currentStatus}
-          className="min-h-12 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
+          onClick={() => setConfirming(true)}
+          disabled={isPending}
+          className="mt-4 min-h-12 rounded-lg border border-red-300 bg-white px-6 py-3 font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {isPending ? "Saving..." : "Save Status"}
+          Cancel this order
         </button>
-      </div>
+      )}
+
+      {!cancelled && confirming && (
+        <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4">
+          <p className="text-base font-medium text-red-800">
+            Cancel this order? It will not go ahead. You can re-open it later.
+          </p>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => change("Cancelled")}
+              disabled={isPending}
+              className="min-h-12 rounded-lg bg-red-700 px-6 py-3 font-semibold text-white transition hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isPending ? "Cancelling..." : "Yes, cancel this order"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirming(false)}
+              disabled={isPending}
+              className="min-h-12 rounded-lg border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-800 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              No, keep it
+            </button>
+          </div>
+        </div>
+      )}
+
+      {cancelled && canReopen && (
+        <button
+          type="button"
+          onClick={() => change("Pending")}
+          disabled={isPending}
+          className="mt-4 min-h-12 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isPending ? "Re-opening..." : "Re-open this order"}
+        </button>
+      )}
+
+      {cancelled && !canReopen && (
+        <p className="mt-3 text-sm text-gray-600">
+          This order was not approved, so it cannot be re-opened. If the
+          customer still wants the books, ask them to send a new order.
+        </p>
+      )}
 
       {message && (
         <p
@@ -87,6 +119,6 @@ export default function SalesOrderStatusEditor({
           {message}
         </p>
       )}
-    </div>
+    </section>
   );
 }

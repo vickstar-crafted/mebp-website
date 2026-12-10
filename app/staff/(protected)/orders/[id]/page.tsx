@@ -46,6 +46,7 @@ export default async function StaffOrderPage({
         <StaffCollections
           orderId={order.id}
           collections={await getMyCollections(order.id)}
+          canLog={order.status !== "Completed"}
         />
       )}
     </section>
