@@ -48,7 +48,7 @@ export default async function AuditPage({
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Audit log"
+        title="Activity History"
         description="A permanent record of who changed what. Entries cannot be edited or deleted."
       />
 

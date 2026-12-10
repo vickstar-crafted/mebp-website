@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { TEXT_SIZES, useTextSize, type TextSize } from "@/components/admin/useTextSize";
 
 type Counts = {
   websiteOrders: number;
@@ -12,47 +13,116 @@ type Counts = {
 
 type Item = {
   label: string;
+  hint: string;
   href: string;
+  icon: string;
   badge?: keyof Counts;
 };
 
-const GROUPS: { title: string; items: Item[] }[] = [
+const GROUPS: { title: string | null; items: Item[] }[] = [
   {
-    title: "Overview",
-    items: [{ label: "Dashboard", href: "/admin" }],
-  },
-  {
-    title: "Orders",
+    title: null,
     items: [
-      { label: "Website Orders", href: "/admin/orders", badge: "websiteOrders" },
       {
-        label: "Staff & Agent Orders",
-        href: "/admin/sales-orders",
-        badge: "teamOrders",
+        label: "Home",
+        hint: "Today at a glance",
+        href: "/admin",
+        icon: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",
       },
     ],
   },
   {
-    title: "Catalogue",
+    title: "Orders",
     items: [
-      { label: "Books", href: "/admin/books" },
-      { label: "Discounts", href: "/admin/discounts" },
+      {
+        label: "Customer Orders",
+        hint: "Sent from the website",
+        href: "/admin/orders",
+        badge: "websiteOrders",
+        icon: "M3 7l9 5 9-5M3 7v10l9 5 9-5V7M3 7l9-5 9 5",
+      },
+      {
+        label: "Staff & Agent Orders",
+        hint: "Recorded by your team",
+        href: "/admin/sales-orders",
+        badge: "teamOrders",
+        icon: "M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5",
+      },
     ],
   },
   {
-    title: "People & Schools",
+    title: "Books & Prices",
     items: [
-      { label: "Schools", href: "/admin/schools", badge: "schoolRequests" },
-      { label: "Agent Schools", href: "/admin/agent-schools" },
-      { label: "User Management", href: "/admin/users" },
+      {
+        label: "Books",
+        hint: "Prices, stock and covers",
+        href: "/admin/books",
+        icon: "M4 4h14a2 2 0 012 2v14H6a2 2 0 01-2-2zM4 18a2 2 0 012-2h14",
+      },
+      {
+        label: "Discounts",
+        hint: "For staff and agents",
+        href: "/admin/discounts",
+        icon: "M5 19L19 5M7.5 8.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM16.5 18.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z",
+      },
     ],
   },
   {
-    title: "Insights",
+    title: "Schools & People",
     items: [
-      { label: "Analytics", href: "/admin/analytics" },
-      { label: "Reports", href: "/admin/reports" },
-      { label: "Audit Log", href: "/admin/audit" },
+      {
+        label: "Schools",
+        hint: "Registered schools and requests",
+        href: "/admin/schools",
+        badge: "schoolRequests",
+        icon: "M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6",
+      },
+      {
+        label: "Agents' Schools",
+        hint: "Which schools an agent covers",
+        href: "/admin/agent-schools",
+        icon: "M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1",
+      },
+      {
+        label: "Staff & Agents",
+        hint: "Invite and manage your team",
+        href: "/admin/users",
+        icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.5-6 8-6s8 2 8 6",
+      },
+    ],
+  },
+  {
+    title: "Reports",
+    items: [
+      {
+        label: "Order Trends",
+        hint: "Charts of how orders are going",
+        href: "/admin/analytics",
+        icon: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+      },
+      {
+        label: "Reports",
+        hint: "Money owed, received, downloads",
+        href: "/admin/reports",
+        icon: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7",
+      },
+      {
+        label: "Activity History",
+        hint: "Who did what, and when",
+        href: "/admin/audit",
+        icon: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
+      },
+    ],
+  },
+  {
+    title: "Need a hand?",
+    items: [
+      {
+        label: "How do I...?",
+        hint: "Step-by-step guides",
+        href: "/admin/help",
+        icon: "M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2M12 17h.01",
+      },
     ],
   },
 ];
@@ -74,12 +144,14 @@ function NavLinks({
   return (
     <nav aria-label="Admin navigation" className="space-y-5">
       {GROUPS.map((group) => (
-        <div key={group.title}>
-          <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-            {group.title}
-          </p>
+        <div key={group.title ?? "home"}>
+          {group.title && (
+            <p className="mb-1.5 px-3 text-xs font-bold uppercase tracking-wider text-gray-500">
+              {group.title}
+            </p>
+          )}
 
-          <ul className="space-y-0.5">
+          <ul className="space-y-1">
             {group.items.map((item) => {
               const active = isActive(pathname, item.href);
               const count = item.badge ? counts[item.badge] : 0;
@@ -90,17 +162,37 @@ function NavLinks({
                     href={item.href}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
-                    className={`flex min-h-11 items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                    className={`flex min-h-14 items-center gap-3 rounded-xl px-3 py-2 transition ${
                       active
-                        ? "bg-green-50 text-green-700"
-                        : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                        ? "bg-green-50 text-green-700 ring-1 ring-green-200"
+                        : "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
                     }`}
                   >
-                    <span className="min-w-0 truncate">{item.label}</span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      className="h-6 w-6 shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d={item.icon} />
+                    </svg>
+
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-semibold leading-tight">
+                        {item.label}
+                      </span>
+                      <span className="block text-xs leading-snug text-gray-500">
+                        {item.hint}
+                      </span>
+                    </span>
 
                     {count > 0 && (
                       <span
-                        className="shrink-0 rounded-full bg-green-600 px-2 py-0.5 text-xs font-semibold text-white"
+                        className="shrink-0 rounded-full bg-green-600 px-2.5 py-0.5 text-sm font-bold text-white"
                         title={`${count} waiting`}
                       >
                         <span className="sr-only">{count} waiting, </span>
@@ -118,10 +210,66 @@ function NavLinks({
   );
 }
 
-function Footer({ email, actions }: { email: string; actions: ReactNode }) {
+function TextSizeControl({
+  size,
+  onChange,
+}: {
+  size: TextSize;
+  onChange: (size: TextSize) => void;
+}) {
+  const letterClass: Record<TextSize, string> = {
+    normal: "text-sm",
+    large: "text-lg",
+    xlarge: "text-2xl",
+  };
+
+  return (
+    <div className="mb-3">
+      <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-gray-500">
+        Text size
+      </p>
+
+      <div className="flex gap-2" role="group" aria-label="Text size">
+        {TEXT_SIZES.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            onClick={() => onChange(item.key)}
+            aria-pressed={size === item.key}
+            aria-label={item.label}
+            title={item.label}
+            className={`flex min-h-11 flex-1 items-center justify-center rounded-lg border font-bold transition ${
+              letterClass[item.key]
+            } ${
+              size === item.key
+                ? "border-green-600 bg-green-50 text-green-700"
+                : "border-gray-300 bg-white text-gray-700 hover:bg-gray-100"
+            }`}
+          >
+            A
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Footer({
+  email,
+  actions,
+  size,
+  onSizeChange,
+}: {
+  email: string;
+  actions: ReactNode;
+  size: TextSize;
+  onSizeChange: (size: TextSize) => void;
+}) {
   return (
     <div className="border-t border-gray-200 bg-gray-50/70 p-4">
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-gray-400">
+      <TextSizeControl size={size} onChange={onSizeChange} />
+
+      <p className="mb-1 text-xs font-bold uppercase tracking-wider text-gray-500">
         Signed in as
       </p>
 
@@ -151,6 +299,7 @@ export default function AdminNav({
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [textSize, setTextSize] = useTextSize();
 
   // The phone menu closes by itself once you pick a page.
   const menuOpen = open && openedAt === pathname;
@@ -186,7 +335,12 @@ export default function AdminNav({
           <NavLinks counts={counts} pathname={pathname} />
         </div>
 
-        <Footer email={email} actions={actions} />
+        <Footer
+          email={email}
+          actions={actions}
+          size={textSize}
+          onSizeChange={setTextSize}
+        />
       </aside>
 
       {/* Phone: top bar with a menu button */}
@@ -268,7 +422,12 @@ export default function AdminNav({
               />
             </div>
 
-            <Footer email={email} actions={actions} />
+            <Footer
+          email={email}
+          actions={actions}
+          size={textSize}
+          onSizeChange={setTextSize}
+        />
           </div>
         </div>
       )}

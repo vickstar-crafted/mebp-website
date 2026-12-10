@@ -12,7 +12,7 @@ export default async function AdminBooksPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        title="Book Management"
+        title="Books"
         description="Add books, set prices, count stock and mark books out of stock."
       />
 

@@ -79,7 +79,7 @@ export default async function AdminAnalyticsPage({
   return (
     <div className="space-y-6 sm:space-y-8">
       <PageHeader
-        title="Analytics"
+        title="Order Trends"
         description="How orders are coming in, and what customers are asking for. Dates use Nigerian time."
       />
 

@@ -35,7 +35,7 @@ export default async function AdminSchoolsPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        title="School Registry"
+        title="Schools"
         description="Manage officially registered MEBP schools and their information."
       />
 

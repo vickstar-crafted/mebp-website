@@ -92,6 +92,63 @@ export default async function AdminDashboard() {
         )}
       </Card>
 
+      {/* Quick actions */}
+      <section aria-labelledby="quick-actions-heading">
+        <h2
+          id="quick-actions-heading"
+          className="mb-3 text-xl font-bold text-gray-900"
+        >
+          What would you like to do?
+        </h2>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {[
+            {
+              title: "Look at customer orders",
+              hint: "See new orders and update them",
+              href: "/admin/orders",
+            },
+            {
+              title: "Add or change a book",
+              hint: "Prices, stock and covers",
+              href: "/admin/books",
+            },
+            {
+              title: "Invite a staff member or agent",
+              hint: "Send them an email invitation",
+              href: "/admin/users",
+            },
+            {
+              title: "See money owed and received",
+              hint: "Reports you can download",
+              href: "/admin/reports",
+            },
+          ].map((tile) => (
+            <Link
+              key={tile.href}
+              href={tile.href}
+              className="flex min-h-24 flex-col justify-center rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:border-green-300 hover:bg-green-50"
+            >
+              <span className="text-lg font-semibold text-gray-900">
+                {tile.title}
+              </span>
+              <span className="mt-1 text-sm text-gray-600">{tile.hint}</span>
+            </Link>
+          ))}
+        </div>
+
+        <p className="mt-3 text-sm text-gray-600">
+          Not sure how to do something?{" "}
+          <Link
+            href="/admin/help"
+            className="font-semibold text-green-700 underline"
+          >
+            Open the step-by-step help
+          </Link>
+          .
+        </p>
+      </section>
+
       {/* Key figures */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard

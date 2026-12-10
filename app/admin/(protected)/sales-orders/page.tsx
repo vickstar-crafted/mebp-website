@@ -2,6 +2,7 @@ import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import Card from "@/components/ui/Card";
 import StatusBadge from "@/components/ui/StatusBadge";
+import StatusGuide from "@/components/ui/StatusGuide";
 import Table, {
   TableHeader,
   TableBody,
@@ -21,6 +22,8 @@ export default async function AdminSalesOrdersPage() {
         title="Staff & Agent Orders"
         description="Book orders recorded by your staff and agents."
       />
+
+      <StatusGuide />
 
       {orders.length === 0 ? (
         <Card>

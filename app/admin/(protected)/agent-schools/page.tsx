@@ -9,7 +9,7 @@ export default async function AgentSchoolsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <PageHeader
-        title="Agent schools"
+        title="Agents' Schools"
         description="Optional. Link agents to the schools they look after. Agents do not see this on their page. The history is kept when you end a link."
       />
 

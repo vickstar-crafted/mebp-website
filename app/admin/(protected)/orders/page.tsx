@@ -10,6 +10,7 @@ import Table, {
   TableCell,
 } from "@/components/ui/Table";
 import StatusBadge from "@/components/ui/StatusBadge";
+import StatusGuide from "@/components/ui/StatusGuide";
 
 export default async function OrdersPage() {
   const orders = await getOrders();
@@ -17,9 +18,11 @@ export default async function OrdersPage() {
   return (
     <>
       <PageHeader
-        title="Website Orders"
-        description="Orders customers send from the public website. Orders recorded by staff and agents are under Staff & Agent Orders."
+        title="Customer Orders"
+        description="Orders customers send from the public website. Orders recorded by your staff and agents are under Staff & Agent Orders."
       />
+
+      <StatusGuide />
 
       <Table>
         <TableHeader>
