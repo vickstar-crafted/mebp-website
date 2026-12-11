@@ -42,7 +42,9 @@ export default function OrderDetailView({
       {teamView && waiting && (
         <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-base text-amber-900">
           <span className="font-semibold">Waiting for the office to approve this order.</span>{" "}
-          You can record payments once it is approved.
+          {order.created_by_role === "staff"
+            ? "You can record payments once it is approved."
+            : "The office will record any payment once it is approved."}
         </p>
       )}
       {teamView && !waiting && !rejected && order.approved_at && order.status !== "Cancelled" && (
