@@ -47,13 +47,13 @@ BEGIN
     v_t := public.admin_issue_receipt(rc2);
     rca := public.admin_create_receipt_draft('team', so_a::text);
     v_t := public.admin_issue_receipt(rca);
+    SELECT total INTO v_total FROM public.receipts WHERE id = rc;  -- read as admin: staff cannot see receipts
 
     -- Not completed yet: refused
     PERFORM set_config('request.jwt.claims', cl_staff, true);
     v_out := v_out || '2 before-paid=' || public.t_try(format('SELECT public.my_final_receipts(%L)', so_s)) || '; ';
 
     -- Pay order 1 in full through the staff collection and admin confirmation
-    SELECT total INTO v_total FROM public.receipts WHERE id = rc;
     c := public.staff_log_collection(so_s, v_total, 'cash', NULL, NULL, NULL);
     PERFORM set_config('request.jwt.claims', cl_admin, true);
     PERFORM public.admin_confirm_collection(c, rc);
