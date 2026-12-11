@@ -12,7 +12,7 @@ MEBP handles real orders, school records and payments. Treat security as part of
 
 **Never**
 - Put a secret (service role key, Paystack key, passwords, tokens) in code, commits, chat or a `NEXT_PUBLIC_*` variable. Secrets live only in `.env.local` and Vercel Environment Variables.
-- Show staff or agents any price, discount, receipt or payment. Money is admin-only.
+- Show staff or agents any price, discount, receipt or payment. Money is admin-only. Only two narrow exceptions exist: staff see the amounts THEY logged as collected (with status), and staff/agents may open the final receipt of their OWN Completed order, only through `my_final_receipts()` (net prices, total and payments; never the discount, subtotal, notes, price reasons or payment references). Never open the receipts or payments tables to them.
 - Trust the browser: every server action and route handler must call `requireAdmin()` / `requireStaff()` / `requireAgent()` itself. Layouts do NOT protect server actions or route handlers.
 - Use the service-role client (`createAdminClient`) before the caller's role has been verified.
 - Render user-supplied text as HTML. Use `jsonLd()` from `lib/json-ld.ts` for structured data.

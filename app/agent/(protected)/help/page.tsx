@@ -6,6 +6,17 @@ export const metadata = { title: "Help" };
 
 const GUIDES: Guide[] = [
   {
+    question: "Where is my receipt for a finished order?",
+    steps: [
+      "A receipt is ready when the order says Completed. That means all the books were delivered and the payment is fully covered.",
+      "Open My Orders and tap the finished order.",
+      "Tap the green View final receipt button.",
+      "To print it or save it as a PDF, tap Print / Save as PDF.",
+      "The receipt shows the books, the prices, the total and the payments. It does not show any discount.",
+      "If an order is not Completed yet, there is no button. The office will finish it once everything is delivered and paid.",
+    ],
+  },
+  {
     question: "Why does my order say Waiting for approval?",
     steps: [
       "The office looks at every order before it goes ahead. Until they approve it, it says Waiting for approval.",

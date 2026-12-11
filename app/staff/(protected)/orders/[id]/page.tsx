@@ -42,6 +42,15 @@ export default async function StaffOrderPage({
 
       <OrderDetailView order={order} />
 
+      {order.status === "Completed" && (
+        <Link
+          href={`/staff/orders/${order.id}/receipt`}
+          className="flex min-h-[52px] w-full items-center justify-center rounded-lg bg-green-700 px-6 py-3 text-lg font-semibold text-white hover:bg-green-800 sm:w-auto"
+        >
+          View final receipt
+        </Link>
+      )}
+
       {order.approved_at && order.status !== "Cancelled" && (
         <StaffCollections
           orderId={order.id}
