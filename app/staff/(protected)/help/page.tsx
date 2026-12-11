@@ -10,7 +10,7 @@ const GUIDES: Guide[] = [
     steps: [
       "Open My Orders and tap the order. You can only record a payment once the office has approved it.",
       "Scroll to Payments I collected.",
-      "Type the amount you collected, choose Cash, Bank transfer or Cheque, and type the transfer reference or cheque number if it asks.",
+      "Type the amount you collected, choose Cash, Bank transfer or Cheque, and type the transfer reference (from the bank alert) or the cheque number if it asks. Cash needs no reference.",
       "Tap Check this payment. Read the amount and the way it was paid, then tap Yes, save this payment.",
       "The office checks it and confirms it. Until then it says Waiting for the office. If they do not accept it, you will see why, and you can record it again.",
       "You cannot change a payment after saving it, so check the amount carefully.",

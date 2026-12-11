@@ -13,6 +13,9 @@ import { formatNaira } from "@/lib/company";
 import type { PaymentLinkRow, PaymentRow } from "@/lib/services/receipts";
 
 const initial: ReceiptActionState = { success: false, message: "" };
+// Online payments are paused. Set to true to show the Paystack section again.
+const PAYSTACK_ENABLED = false;
+
 const field =
   "w-full rounded-lg border border-gray-300 bg-white px-3 py-3 text-base outline-none focus:border-green-600 sm:py-2 sm:text-sm";
 
@@ -128,8 +131,9 @@ export default function PaymentsPanel({ receiptId, status, balance, paid, paymen
                 </select>
               </label>
               <label className="block">
-                <span className="mb-1 block text-sm font-medium text-gray-700">POS slip, transfer reference or cheque number</span>
-                <input name="reference" placeholder="Needed for POS, transfer and cheque" className={field} />
+                <span className="mb-1 block text-sm font-medium text-gray-700">POS slip number, transfer reference or cheque number</span>
+                <input name="reference" placeholder="Not needed for cash. Needed for POS, transfer and cheque" className={field} />
+                <span className="mt-1 block text-xs text-gray-500">For a transfer, use the reference or session ID from the bank alert (or the sender&apos;s account name).</span>
               </label>
               <label className="block">
                 <span className="mb-1 block text-sm font-medium text-gray-700">Date received</span>
@@ -171,7 +175,7 @@ export default function PaymentsPanel({ receiptId, status, balance, paid, paymen
         </section>
       )}
 
-      {open && (
+      {open && PAYSTACK_ENABLED && (
         <section className="rounded-xl border border-gray-200 bg-white p-5 sm:p-6">
           <h2 className="font-semibold">Online payment (Paystack)</h2>
           <p className="mt-1 text-sm text-gray-600">

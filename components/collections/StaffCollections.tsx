@@ -155,9 +155,14 @@ export default function StaffCollections({
           {method !== "cash" && (
             <label className="block">
               <span className="mb-1 block text-base font-medium text-gray-700">
-                {method === "cheque" ? "Cheque number" : "Transfer reference"}
+                {method === "cheque" ? "Cheque number" : "Transfer reference (from the bank alert)"}
               </span>
               <input name="reference" required minLength={3} maxLength={100} className={field} />
+              {method !== "cheque" && (
+                <span className="mt-1 block text-sm text-gray-600">
+                  Type the reference or session ID shown on the bank alert. If you cannot find one, type the sender&apos;s account name.
+                </span>
+              )}
             </label>
           )}
           <label className="block">
