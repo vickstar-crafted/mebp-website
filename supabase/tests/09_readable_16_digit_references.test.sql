@@ -56,10 +56,10 @@ BEGIN
     EXECUTE 'RESET ROLE';
 
     SELECT count(*) INTO v_n FROM (
-        SELECT order_reference r FROM public.enquiries WHERE order_reference IS NOT NULL
+        SELECT order_reference AS ref_v FROM public.enquiries WHERE order_reference IS NOT NULL
         UNION ALL SELECT order_reference FROM public.sales_orders
         UNION ALL SELECT receipt_number FROM public.receipts WHERE receipt_number IS NOT NULL
-    ) a GROUP BY r HAVING count(*) > 1;
+    ) a GROUP BY ref_v HAVING count(*) > 1;
     v_out := v_out || '4 duplicates=' || coalesce(v_n, 0) || '; ';
 
     SELECT count(*) INTO v_n FROM public.sales_orders WHERE order_reference LIKE 'MEBP-SO-________-______';
