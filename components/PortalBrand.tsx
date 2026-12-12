@@ -10,7 +10,13 @@ type PortalBrandProps = {
   large?: boolean;
 };
 
-/** Company logo and portal name, matching the public website header. */
+/**
+ * Company logo and portal name, matching the public website header.
+ *
+ * The logo box has a fixed width on purpose. Safari on iPad and iPhone
+ * collapses an image with `width:auto; max-width:100%` to nothing when its
+ * parent is sized by its own content, which is how these headers are built.
+ */
 export default function PortalBrand({
   href,
   label,
@@ -20,7 +26,9 @@ export default function PortalBrand({
     <div className="min-w-0">
       <Link
         href={href}
-        className="inline-flex max-w-full items-center"
+        className={`block shrink-0 ${
+          large ? "w-[13.5rem]" : "w-[9.5rem] sm:w-[11rem] md:w-[12rem]"
+        }`}
         aria-label="Model Educational Book Publishers Limited home"
       >
         <Image
@@ -29,11 +37,8 @@ export default function PortalBrand({
           width={300}
           height={66}
           priority
-          className={
-            large
-              ? "h-auto w-full max-w-[13.5rem] object-contain"
-              : "h-10 w-auto max-w-full object-contain sm:h-12"
-          }
+          sizes="(min-width: 768px) 192px, 152px"
+          className="block h-auto w-full"
         />
       </Link>
 
