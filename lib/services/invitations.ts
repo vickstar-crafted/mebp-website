@@ -8,7 +8,7 @@ type InvitationInput = {
   fullName: string;
   email: string;
   phone?: string;
-  role: "staff" | "agent";
+  role: "staff" | "agent" | "clerk";
 };
 
 export async function inviteMebpUser(input: InvitationInput) {
@@ -28,12 +28,12 @@ export async function inviteMebpUser(input: InvitationInput) {
     throw new Error("Enter a valid email address.");
   }
 
-  if (role !== "staff" && role !== "agent") {
-    throw new Error("Only staff and agent invitations are allowed.");
+  if (role !== "staff" && role !== "agent" && role !== "clerk") {
+    throw new Error("Only staff, agent and invoice clerk invitations are allowed.");
   }
 
   if (email === adminProfile.email.toLowerCase()) {
-    throw new Error("You cannot invite the administrator as a staff member or agent.");
+    throw new Error("You cannot invite the administrator as another kind of user.");
   }
 
   const adminClient = createAdminClient();

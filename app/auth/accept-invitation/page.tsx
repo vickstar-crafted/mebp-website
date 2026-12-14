@@ -39,7 +39,7 @@ export default function AcceptInvitationPage() {
       if (
         profileError ||
         !profile ||
-        !["staff", "agent"].includes(profile.role) ||
+        !["staff", "agent", "clerk"].includes(profile.role) ||
         profile.is_active !== false
       ) {
         setError(
@@ -106,6 +106,8 @@ export default function AcceptInvitationPage() {
       router.replace("/staff");
     } else if (profile?.role === "agent") {
       router.replace("/agent");
+    } else if (profile?.role === "clerk") {
+      router.replace("/clerk");
     } else {
       await supabase.auth.signOut();
       router.replace("/admin/login");

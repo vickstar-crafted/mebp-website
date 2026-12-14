@@ -100,6 +100,7 @@ export default function InviteUserForm() {
             </option>
             <option value="staff">Staff Member</option>
             <option value="agent">Agent</option>
+            <option value="clerk">Invoice clerk (prints invoices only)</option>
           </select>
         </div>
 

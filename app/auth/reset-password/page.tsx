@@ -91,6 +91,7 @@ export default function ResetPasswordPage() {
         .maybeSingle();
       if (profile?.role === "admin") destination = "/admin/login";
       else if (profile?.role === "agent") destination = "/agent/login";
+      else if (profile?.role === "clerk") destination = "/clerk/login";
     }
 
     // Make the person sign in with the new password.

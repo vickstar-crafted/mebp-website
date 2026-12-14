@@ -8,6 +8,7 @@ const LOGIN_PATHS = {
   admin: "/admin/login",
   staff: "/staff/login",
   agent: "/agent/login",
+  clerk: "/clerk/login",
 } as const;
 
 export async function logout() {
@@ -43,6 +44,8 @@ export async function logout() {
     loginPath = LOGIN_PATHS.staff;
   } else if (role === "agent") {
     loginPath = LOGIN_PATHS.agent;
+  } else if (role === "clerk") {
+    loginPath = LOGIN_PATHS.clerk;
   }
 
 

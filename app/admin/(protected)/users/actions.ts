@@ -18,7 +18,7 @@ export async function createInvitation(
   const phone = String(formData.get("phone") || "");
   const role = String(formData.get("role") || "");
 
-  if (role !== "staff" && role !== "agent") {
+  if (role !== "staff" && role !== "agent" && role !== "clerk") {
     return {
       success: false,
       message: "Select a valid account role.",

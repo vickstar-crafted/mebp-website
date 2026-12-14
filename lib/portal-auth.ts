@@ -4,12 +4,13 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase-server";
 
-export type PortalRole = "admin" | "staff" | "agent";
+export type PortalRole = "admin" | "staff" | "agent" | "clerk";
 
 const PORTAL_PATHS: Record<PortalRole, string> = {
   admin: "/admin",
   staff: "/staff",
   agent: "/agent",
+  clerk: "/clerk",
 };
 
 const LOGIN_PATH = "/admin/login";
@@ -58,7 +59,8 @@ export async function requireRole(expectedRole: PortalRole) {
   if (
     role !== "admin" &&
     role !== "staff" &&
-    role !== "agent"
+    role !== "agent" &&
+    role !== "clerk"
   ) {
     await supabase.auth.signOut();
     redirect(`${LOGIN_PATH}?error=invalid_role`);
@@ -91,4 +93,8 @@ export async function requireStaff() {
 
 export async function requireAgent() {
   return requireRole("agent");
+}
+
+export async function requireClerk() {
+  return requireRole("clerk");
 }

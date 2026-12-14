@@ -28,6 +28,10 @@ export default async function AdminUsersPage() {
     (user) => user.role === "agent"
   ).length;
 
+  const totalClerks = users.filter(
+    (user) => user.role === "clerk"
+  ).length;
+
   const activeUsers = users.filter(
     (user) => user.is_active
   ).length;
@@ -40,16 +44,17 @@ export default async function AdminUsersPage() {
         </h1>
 
         <p className="mt-2 text-gray-600">
-          Manage administrator, staff and agent accounts.
+          Manage administrator, staff, agent and invoice clerk accounts.
         </p>
       </div>
 
       {/* User statistics */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {[
           { label: "Total Users", value: totalUsers },
           { label: "Staff Members", value: totalStaff },
           { label: "Agents", value: totalAgents },
+          { label: "Invoice Clerks", value: totalClerks },
           { label: "Active Accounts", value: activeUsers },
         ].map((stat) => (
           <div
@@ -123,7 +128,7 @@ export default async function AdminUsersPage() {
                   </td>
 
                   <td className="px-6 py-4 capitalize">
-                    {user.role}
+                    {user.role === "clerk" ? "Invoice clerk" : user.role}
                   </td>
 
                   <td className="px-6 py-4">

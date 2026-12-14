@@ -8,7 +8,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase-browser";
 import ThemeToggle from "@/components/ThemeToggle";
 
-type PortalRole = "admin" | "staff" | "agent";
+type PortalRole = "admin" | "staff" | "agent" | "clerk";
 
 type PortalLoginFormProps = {
   role: PortalRole;
@@ -29,6 +29,11 @@ const PORTAL_CONFIG = {
     title: "Agent Login",
     description: "Access your MEBP agent workspace.",
     destination: "/agent",
+  },
+  clerk: {
+    title: "Invoice Clerk Login",
+    description: "Sign in to print invoices for customers.",
+    destination: "/clerk",
   },
 };
 
@@ -86,7 +91,8 @@ export default function PortalLoginForm({
     if (
       profile.role !== "admin" &&
       profile.role !== "staff" &&
-      profile.role !== "agent"
+      profile.role !== "agent" &&
+      profile.role !== "clerk"
     ) {
       await supabase.auth.signOut();
 
