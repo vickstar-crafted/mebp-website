@@ -16,7 +16,11 @@ BEGIN
     SELECT id INTO v_admin FROM public.profiles WHERE role = 'admin' AND is_active LIMIT 1;
     SELECT id INTO v_staff FROM public.profiles WHERE role = 'staff' AND is_active AND invitation_status = 'accepted' LIMIT 1;
     SELECT id INTO v_agent FROM public.profiles WHERE role = 'agent' AND is_active AND invitation_status = 'accepted' LIMIT 1;
-    SELECT id INTO b1 FROM public.books WHERE in_stock IS DISTINCT FROM false ORDER BY id LIMIT 1;
+    -- A book with no price yet, so the test can set one cleanly
+    SELECT b.id INTO b1 FROM public.books b
+        LEFT JOIN public.book_prices bp ON bp.book_id = b.id
+        WHERE bp.book_id IS NULL AND b.in_stock IS DISTINCT FROM false
+        ORDER BY b.id LIMIT 1;
 
     -- Temporary clerk accounts (rolled back with everything else)
     INSERT INTO auth.users (id, email, aud, role) VALUES
