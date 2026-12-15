@@ -58,6 +58,12 @@ const GROUPS: { title: string | null; items: Item[] }[] = [
         icon: "M3 7h18v10H3zM3 11h18M7 15h3",
       },
       {
+        label: "Invoices",
+        hint: "What your clerk prints",
+        href: "/admin/invoices",
+        icon: "M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6",
+      },
+      {
         label: "Who Owes Us",
         hint: "Unpaid balances",
         href: "/admin/debtors",
