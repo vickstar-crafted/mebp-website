@@ -175,7 +175,7 @@ RETURNS numeric
 LANGUAGE sql
 IMMUTABLE
 SET search_path TO ''
-AS $$ SELECT 25::numeric $$;
+AS $$ SELECT 30::numeric $$;
 REVOKE ALL ON FUNCTION public.offline_max_discount_percent() FROM PUBLIC, anon, authenticated;
 
 -- 5. Get today's work (online) ------------------------------------------------

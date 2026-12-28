@@ -66,7 +66,7 @@ BEGIN
         || ' blocked=' || coalesce(v_j->>'blocked_reason', 'none') || '; ';
     n1 := v_j->'numbers'->>0; n2 := v_j->'numbers'->>1; n3 := v_j->'numbers'->>2;
     n4 := v_j->'numbers'->>3; n5 := v_j->'numbers'->>4;
-    v_out := v_out || '1b max-discount=' || (v_j->>'max_discount_percent') || ' (want 25); ';
+    v_out := v_out || '1b max-discount=' || (v_j->>'max_discount_percent') || ' (want 30); ';
     v_out := v_out || '2 format-ok=' || (n1 ~ '^MEBP-CI-[0-9]{8}-[0-9]{16}$') || ' ascending=' || (n1 < n2) || '; ';
 
     -- No debts or payments in what the clerk gets
