@@ -8,8 +8,10 @@
 --      days, the locked book list with prices, and a block of invoice
 --      numbers that only this clerk may use.
 --   2. Offline, the clerk prints office invoices, or creates a counter
---      invoice by choosing books and quantities. Prices, discount, totals
---      and numbers can not be typed in.
+--      invoice by choosing books and quantities and, if needed, typing a
+--      discount percentage with a short reason. Prices, totals and
+--      numbers can not be typed in. A discount above the limit set in
+--      offline_max_discount_percent() is flagged for the admin.
 --   3. Online again, at the end of the day, the clerk sends everything
 --      (clerk_offline_sync). The server re-checks every price, title and
 --      number, and flags anything odd for the admin.
@@ -61,6 +63,9 @@ CREATE TABLE IF NOT EXISTS public.offline_invoices (
     synced_at timestamptz,
     sync_id uuid,
     subtotal numeric(14,2),
+    discount_percent numeric(5,2) NOT NULL DEFAULT 0,
+    discount_amount numeric(14,2) NOT NULL DEFAULT 0,
+    discount_reason text,
     total numeric(14,2),
     flags text[] NOT NULL DEFAULT '{}',
     review_status text NOT NULL DEFAULT 'pending',
@@ -141,6 +146,9 @@ BEGIN
         OR NEW.customer_name IS DISTINCT FROM OLD.customer_name
         OR NEW.total IS DISTINCT FROM OLD.total
         OR NEW.subtotal IS DISTINCT FROM OLD.subtotal
+        OR NEW.discount_percent IS DISTINCT FROM OLD.discount_percent
+        OR NEW.discount_amount IS DISTINCT FROM OLD.discount_amount
+        OR NEW.discount_reason IS DISTINCT FROM OLD.discount_reason
         OR NEW.print_count IS DISTINCT FROM OLD.print_count
         OR NEW.void_reason IS DISTINCT FROM OLD.void_reason
         OR NEW.flags IS DISTINCT FROM OLD.flags
@@ -159,6 +167,16 @@ CREATE OR REPLACE TRIGGER offline_invoices_guard
 CREATE OR REPLACE TRIGGER offline_invoice_lines_immutable
     BEFORE UPDATE OR DELETE ON public.offline_invoice_lines
     FOR EACH ROW EXECUTE FUNCTION public.prevent_immutable_row_change();
+
+-- The highest discount (percent) a clerk may give without being flagged.
+-- To change it later, replace this one function.
+CREATE OR REPLACE FUNCTION public.offline_max_discount_percent()
+RETURNS numeric
+LANGUAGE sql
+IMMUTABLE
+SET search_path TO ''
+AS $$ SELECT 25::numeric $$;
+REVOKE ALL ON FUNCTION public.offline_max_discount_percent() FROM PUBLIC, anon, authenticated;
 
 -- 5. Get today's work (online) ------------------------------------------------
 CREATE OR REPLACE FUNCTION public.clerk_offline_pack()
@@ -260,7 +278,8 @@ BEGIN
         'numbers', v_numbers,
         'books', v_books,
         'invoices', v_invoices,
-        'blocked_reason', v_blocked
+        'blocked_reason', v_blocked,
+        'max_discount_percent', public.offline_max_discount_percent()
     );
 END;
 $$;
@@ -294,6 +313,9 @@ DECLARE
     v_pc integer;
     v_cust text;
     v_reason text;
+    v_disc numeric;
+    v_disc_amt numeric;
+    v_disc_reason text;
     v_max bigint;
     v_rejected jsonb := '[]'::jsonb;
     n_used integer := 0; n_void integer := 0; n_prints integer := 0;
@@ -415,10 +437,22 @@ BEGIN
                 v_flags := v_flags || 'printed_many_times';
             END IF;
 
+            v_disc := 0;
+            IF inv ? 'discount_percent' AND jsonb_typeof(inv -> 'discount_percent') <> 'null' THEN
+                IF jsonb_typeof(inv -> 'discount_percent') <> 'number' THEN
+                    RAISE EXCEPTION 'The discount was not valid.';
+                END IF;
+                v_disc := (inv ->> 'discount_percent')::numeric;
+                IF v_disc < 0 OR v_disc > 100 OR v_disc <> round(v_disc, 2) THEN
+                    RAISE EXCEPTION 'The discount was not valid.';
+                END IF;
+            END IF;
+            v_disc_reason := nullif(left(btrim(coalesce(inv ->> 'discount_reason', '')), 120), '');
+
             v_pos := 0; v_subtotal := 0;
-            -- Save the invoice header first (lines refer to it)
+            -- Save the header first (lines refer to it); the status becomes 'used' only at the end
             UPDATE public.offline_invoices
-            SET status = 'used', customer_name = v_cust, synced_at = now(), sync_id = v_sync,
+            SET customer_name = v_cust, synced_at = now(), sync_id = v_sync,
                 printed_at_claimed = v_time, print_count = v_pc
             WHERE number = v_num;
 
@@ -464,9 +498,18 @@ BEGIN
                 VALUES (v_num, v_pos, v_book, v_title, v_qty::integer, v_price, v_qty * v_price);
             END LOOP;
 
-            v_total := v_subtotal;
+            v_disc_amt := round(v_subtotal * v_disc / 100, 2);
+            v_total := v_subtotal - v_disc_amt;
+            IF v_disc > public.offline_max_discount_percent() THEN
+                v_flags := v_flags || 'discount_over_limit';
+            END IF;
+            IF v_disc > 0 AND (v_disc_reason IS NULL OR length(v_disc_reason) < 3) THEN
+                v_flags := v_flags || 'discount_without_reason';
+            END IF;
             UPDATE public.offline_invoices
-            SET subtotal = v_subtotal, total = v_total, flags = v_flags
+            SET status = 'used', subtotal = v_subtotal, discount_percent = v_disc, discount_amount = v_disc_amt,
+                discount_reason = CASE WHEN v_disc > 0 THEN v_disc_reason ELSE NULL END,
+                total = v_total, flags = v_flags
             WHERE number = v_num;
             n_used := n_used + 1;
             IF array_length(v_flags, 1) IS NOT NULL THEN n_flagged := n_flagged + 1; END IF;

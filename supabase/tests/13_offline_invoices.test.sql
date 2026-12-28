@@ -66,6 +66,7 @@ BEGIN
         || ' blocked=' || coalesce(v_j->>'blocked_reason', 'none') || '; ';
     n1 := v_j->'numbers'->>0; n2 := v_j->'numbers'->>1; n3 := v_j->'numbers'->>2;
     n4 := v_j->'numbers'->>3; n5 := v_j->'numbers'->>4;
+    v_out := v_out || '1b max-discount=' || (v_j->>'max_discount_percent') || ' (want 25); ';
     v_out := v_out || '2 format-ok=' || (n1 ~ '^MEBP-CI-[0-9]{8}-[0-9]{16}$') || ' ascending=' || (n1 < n2) || '; ';
 
     -- No debts or payments in what the clerk gets
@@ -81,10 +82,12 @@ BEGIN
         'batch_id', v_batch, 'device_label', 'Old desktop',
         'invoices', jsonb_build_array(
             jsonb_build_object('number', n1, 'customer_name', 'Walk-in Customer', 'printed_at', now(), 'print_count', 1,
+                'discount_percent', 10, 'discount_reason', 'Regular customer',
                 'lines', jsonb_build_array(jsonb_build_object('book_id', b1, 'quantity', 3, 'unit_price', 1000),
                                           jsonb_build_object('book_id', b2, 'quantity', 2, 'unit_price', 1500))),
             jsonb_build_object('number', n2, 'voided', true, 'void_reason', 'Printed wrong customer'),
             jsonb_build_object('number', n4, 'customer_name', 'Cheap Customer', 'printed_at', now(), 'print_count', 1,
+                'discount_percent', 40,
                 'lines', jsonb_build_array(jsonb_build_object('book_id', b1, 'quantity', 5, 'unit_price', 10)))
         ),
         'prints', jsonb_build_array(jsonb_build_object('receipt_id', rc1, 'count', 2, 'last_printed_at', now()))));
@@ -95,9 +98,13 @@ BEGIN
     -- Admin reads what was saved
     PERFORM set_config('request.jwt.claims', cl_admin, true);
     SELECT total INTO r FROM public.offline_invoices WHERE number = n1;
-    v_out := v_out || '6 total-n1=' || r.total || ' (want 6000.00); ';
+    v_out := v_out || '6 n1 subtotal/discount/total=' || (SELECT subtotal || '/' || discount_amount || '/' || total
+        FROM public.offline_invoices WHERE number = n1) || ' (want 6000.00/600.00/5400.00); ';
     v_out := v_out || '7 n3-status=' || (SELECT status FROM public.offline_invoices WHERE number = n3)
-        || ' n4-flags=' || (SELECT array_to_string(flags, ',') FROM public.offline_invoices WHERE number = n4) || '; ';
+        || ' n4-flags=' || (SELECT array_to_string(flags, ',') FROM public.offline_invoices WHERE number = n4)
+        || ' (want price_not_from_pack,discount_over_limit,discount_without_reason); n1-flags=['
+        || (SELECT array_to_string(flags, ',') FROM public.offline_invoices WHERE number = n1) || '] (want empty); '
+        || 'n4 total=' || (SELECT total FROM public.offline_invoices WHERE number = n4) || ' (want 30.00); ';
     v_out := v_out || '8 lines-title-from-server=' || (SELECT count(*) FROM public.offline_invoice_lines l
         JOIN public.books b ON b.id = l.book_id WHERE l.invoice_number = n1 AND l.title = b.title) || ' (want 2); ';
     v_out := v_out || '9 office-prints-recorded=' || (SELECT count(*) FROM public.invoice_prints WHERE receipt_id = rc1) || ' (want 2); ';
@@ -129,9 +136,11 @@ BEGIN
             jsonb_build_array(jsonb_build_object('book_id', b1, 'quantity', 1, 'unit_price', 0.001))),
         jsonb_build_object('number', n5, 'customer_name', 'Good Name', 'lines',
             jsonb_build_array(jsonb_build_object('book_id', 999999999, 'quantity', 1, 'unit_price', 1000))),
-        jsonb_build_object('number', n5, 'customer_name', 'Good Name')
+        jsonb_build_object('number', n5, 'customer_name', 'Good Name'),
+        jsonb_build_object('number', n5, 'customer_name', 'Good Name', 'discount_percent', 150, 'lines',
+            jsonb_build_array(jsonb_build_object('book_id', b1, 'quantity', 1, 'unit_price', 1000)))
     )));
-    v_out := v_out || '12 bad-rejected=' || jsonb_array_length(v_j->'rejected') || ' accepted=' || (v_j->>'invoices') || ' (want 6,0); ';
+    v_out := v_out || '12 bad-rejected=' || jsonb_array_length(v_j->'rejected') || ' accepted=' || (v_j->>'invoices') || ' (want 7,0); ';
     v_out := v_out || '13 n5-still-open=' || (SELECT status FROM public.offline_invoices WHERE number = n5) || '; ';
 
     -- 7. Missing numbers stop new numbers until the admin decides
