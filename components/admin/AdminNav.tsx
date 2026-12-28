@@ -11,6 +11,7 @@ type Counts = {
   schoolRequests: number;
   needApproval: number;
   pendingCollections: number;
+  counterAttention: number;
 };
 
 type Item = {
@@ -62,6 +63,13 @@ const GROUPS: { title: string | null; items: Item[] }[] = [
         hint: "What your clerk prints",
         href: "/admin/invoices",
         icon: "M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6",
+      },
+      {
+        label: "Counter Invoices",
+        hint: "Sent from the offline desk",
+        href: "/admin/counter-invoices",
+        badge: "counterAttention",
+        icon: "M4 6h16v10H4zM8 20h8M12 16v4M9 11l2 2 4-4",
       },
       {
         label: "Who Owes Us",
@@ -342,7 +350,8 @@ export default function AdminNav({
     counts.websiteOrders +
     counts.teamOrders +
     counts.schoolRequests +
-    counts.pendingCollections;
+    counts.pendingCollections +
+    counts.counterAttention;
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900 lg:flex">

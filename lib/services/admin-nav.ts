@@ -2,6 +2,7 @@ import "server-only";
 
 import { requireAdmin } from "@/lib/admin-auth";
 import { countRows } from "@/lib/services/query-helpers";
+import { countCounterAttention } from "@/lib/services/admin-offline-invoices";
 
 export type AdminNavCounts = {
   websiteOrders: number;
@@ -11,6 +12,8 @@ export type AdminNavCounts = {
   needApproval: number;
   /** Payments collected by staff that are waiting for the admin. */
   pendingCollections: number;
+  /** Counter invoices from the offline desk that need a decision. */
+  counterAttention: number;
 };
 
 /**
@@ -28,6 +31,7 @@ export async function getAdminNavCounts(): Promise<AdminNavCounts> {
     schoolRequests,
     needApproval,
     pendingCollections,
+    counterAttention,
   ] = await Promise.all([
     safe(countRows(supabase, "enquiries", { status: "Pending" })),
     safe(countRows(supabase, "sales_orders", { status: "Pending" })),
@@ -50,6 +54,7 @@ export async function getAdminNavCounts(): Promise<AdminNavCounts> {
       )
     ),
     safe(countRows(supabase, "payment_collections", { status: "pending" })),
+    safe(countCounterAttention()),
   ]);
 
   return {
@@ -58,5 +63,6 @@ export async function getAdminNavCounts(): Promise<AdminNavCounts> {
     schoolRequests,
     needApproval,
     pendingCollections,
+    counterAttention,
   };
 }

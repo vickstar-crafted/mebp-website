@@ -23,6 +23,15 @@ export default function ClerkHelpPage() {
         </ol>
       </section>
 
+      <section className="rounded-xl border border-green-200 bg-green-50 p-5 sm:p-6">
+        <h2 className="text-xl font-bold text-gray-900">No light or no internet?</h2>
+        <p className="mt-3 text-lg text-gray-800">
+          Use the <a className="font-bold text-green-800 underline" href="/clerk/desk">Offline desk</a>. Install
+          it once on the computer, press “Get today&apos;s work” each morning, and you can print invoices and
+          make counter invoices without internet. Send everything to the office each evening.
+        </p>
+      </section>
+
       <section className="rounded-xl border border-gray-200 bg-white p-5 sm:p-6">
         <h2 className="text-xl font-bold text-gray-900">Good to know</h2>
         <ul className="mt-4 list-disc space-y-3 pl-6 text-lg text-gray-800">
