@@ -82,6 +82,13 @@ const nextConfig: NextConfig = {
       { source: "/staff/:path*", headers: privateHeaders },
       { source: "/agent/:path*", headers: privateHeaders },
       { source: "/auth/:path*", headers: privateHeaders },
+      // The invoice desk's service worker must always be checked for updates.
+      {
+        source: "/clerk-sw.js",
+        headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
+      },
+      // The clerk's sign-in data endpoints are never cached.
+      { source: "/api/clerk/:path*", headers: privateHeaders },
     ];
   },
 };

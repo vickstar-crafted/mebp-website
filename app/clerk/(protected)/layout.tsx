@@ -23,6 +23,11 @@ const navigation: PortalNavItem[] = [
     primary: true,
   },
   {
+    label: "Offline desk",
+    href: "/clerk/desk",
+    icon: "M4 6h16v10H4zM8 20h8M12 16v4M9 11l2 2 4-4",
+  },
+  {
     label: "Help",
     href: "/clerk/help",
     icon: "M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2M12 17h.01",
