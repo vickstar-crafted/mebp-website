@@ -141,7 +141,9 @@ BEGIN
             jsonb_build_array(jsonb_build_object('book_id', b1, 'quantity', 1, 'unit_price', 1000)))
     )));
     v_out := v_out || coalesce('12 bad-rejected=' || jsonb_array_length(v_j->'rejected') || ' accepted=' || (v_j->>'invoices') || ' (want 7,0); ', '<<STEP 12 HAD A NULL>>; ');
+    PERFORM set_config('request.jwt.claims', cl_admin, true);  -- the clerk can not read the table, so look as admin
     v_out := v_out || coalesce('13 n5-still-open=' || (SELECT status FROM public.offline_invoices WHERE number = n5) || '; ', '<<STEP 13 HAD A NULL>>; ');
+    PERFORM set_config('request.jwt.claims', cl_clerk, true);
 
     -- 7. Missing numbers stop new numbers until the admin decides
     v_j := public.clerk_offline_pack();
@@ -156,7 +158,7 @@ BEGIN
 
     -- 8. Records can not be changed
     v_out := v_out || coalesce('18 clerk-write=' || public.t_try(format('UPDATE public.offline_invoices SET total = 1 WHERE number = %L', n1)) || '; ', '<<STEP 18 HAD A NULL>>; ');
-    v_out := v_out || coalesce('19 clerk-read=' || public.t_try('SELECT count(*) FROM public.offline_invoices') || ' rows='
+    v_out := v_out || coalesce('19 clerk-read(ALLOWED with rows=0 is correct)=' || public.t_try('SELECT count(*) FROM public.offline_invoices') || ' rows='
         || (SELECT count(*) FROM public.offline_invoices) || ' (want 0 rows); ', '<<STEP 19 HAD A NULL>>; ');
     PERFORM set_config('request.jwt.claims', cl_admin, true);
     v_out := v_out || coalesce('20 admin-sees=' || (SELECT count(*) FROM public.offline_invoices WHERE clerk_id = v_clerk) || '; ', '<<STEP 20 HAD A NULL>>; ');
