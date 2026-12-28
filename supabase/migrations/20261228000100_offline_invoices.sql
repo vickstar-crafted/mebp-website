@@ -390,7 +390,7 @@ BEGIN
 
             v_flags := coalesce(i.flags, ARRAY[]::text[]);
             IF i.status = 'missing' THEN
-                v_flags := v_flags || 'reported_late';
+                v_flags := v_flags || 'reported_late'::text;
             END IF;
 
             v_time := NULL;
@@ -399,13 +399,13 @@ BEGIN
             END IF;
             IF v_time IS NOT NULL THEN
                 IF v_time < i.allocated_at - interval '5 minutes' THEN
-                    v_flags := v_flags || 'time_before_number_was_given';
+                    v_flags := v_flags || 'time_before_number_was_given'::text;
                 END IF;
                 IF v_time > now() + interval '10 minutes' THEN
-                    v_flags := v_flags || 'time_in_future';
+                    v_flags := v_flags || 'time_in_future'::text;
                 END IF;
                 IF now() - v_time > interval '36 hours' THEN
-                    v_flags := v_flags || 'late_sync';
+                    v_flags := v_flags || 'late_sync'::text;
                 END IF;
             END IF;
 
@@ -434,7 +434,7 @@ BEGIN
             END IF;
             v_pc := least(greatest(coalesce((inv ->> 'print_count')::integer, 1), 0), 50);
             IF v_pc >= 3 THEN
-                v_flags := v_flags || 'printed_many_times';
+                v_flags := v_flags || 'printed_many_times'::text;
             END IF;
 
             v_disc := 0;
@@ -487,7 +487,7 @@ BEGIN
                       AND (d.prices ->> v_book::text)::numeric = v_price
                 ) THEN
                     IF NOT ('price_not_from_pack' = ANY (v_flags)) THEN
-                        v_flags := v_flags || 'price_not_from_pack';
+                        v_flags := v_flags || 'price_not_from_pack'::text;
                     END IF;
                 END IF;
 
@@ -501,10 +501,10 @@ BEGIN
             v_disc_amt := round(v_subtotal * v_disc / 100, 2);
             v_total := v_subtotal - v_disc_amt;
             IF v_disc > public.offline_max_discount_percent() THEN
-                v_flags := v_flags || 'discount_over_limit';
+                v_flags := v_flags || 'discount_over_limit'::text;
             END IF;
             IF v_disc > 0 AND (v_disc_reason IS NULL OR length(v_disc_reason) < 3) THEN
-                v_flags := v_flags || 'discount_without_reason';
+                v_flags := v_flags || 'discount_without_reason'::text;
             END IF;
             UPDATE public.offline_invoices
             SET status = 'used', subtotal = v_subtotal, discount_percent = v_disc, discount_amount = v_disc_amt,
@@ -528,7 +528,7 @@ BEGIN
     WHERE x.clerk_id = v_user AND x.status IN ('used', 'voided');
     IF v_max IS NOT NULL THEN
         UPDATE public.offline_invoices x
-        SET status = 'missing', flags = x.flags || 'skipped_number', sync_id = v_sync
+        SET status = 'missing', flags = x.flags || 'skipped_number'::text, sync_id = v_sync
         WHERE x.clerk_id = v_user AND x.status = 'allocated' AND x.seq < v_max;
         GET DIAGNOSTICS n_missing = ROW_COUNT;
     END IF;
